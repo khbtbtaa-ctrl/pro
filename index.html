@@ -22,10 +22,10 @@
     .hero p{color:var(--muted);font-size:17px;max-width:650px;margin:0 auto 28px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--purple);color:white;padding:13px 25px;border-radius:12px;font-weight:700;transition:.2s;box-shadow:0 10px 30px #795ee633}.primary:hover{background:var(--purple2);transform:translateY(-2px)}
     .trust{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;color:#c1c2ce;font-size:13px;margin-top:26px}.trust span:before{content:"✓";color:var(--green);font-weight:800;margin-left:7px}
     section{padding:45px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:29px;margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:14px}
-    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:760px;margin:auto}
+    .plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:1040px;margin:auto}
     .plan{position:relative;background:linear-gradient(160deg,#1a1c2a,#131520);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden}
     .plan.featured{border-color:#8b72ff88;box-shadow:0 15px 55px #7056e51c}.plan-tag{position:absolute;top:18px;left:18px;font-size:11px;background:#8b72ff22;color:#c8bcff;border:1px solid #8b72ff55;padding:4px 10px;border-radius:99px}
-    .plan h3{font-size:19px;margin:0 0 8px}.duration{color:var(--muted);font-size:13px}.price{font-size:43px;font-weight:800;line-height:1.35;margin:18px 0 4px}.price small{font-size:15px;color:var(--muted);font-weight:500}.plan-note{color:var(--muted);font-size:12px;margin-bottom:19px}
+    .plan h3{font-size:19px;margin:0 0 8px}.duration{color:var(--muted);font-size:13px}.price{font-size:43px;font-weight:800;line-height:1.35;margin:18px 0 4px}.old-price{font-size:15px;color:#85889b;text-decoration:line-through;margin-inline-end:8px;font-weight:600}.discount-label{display:inline-block;color:#72e2b6;background:#45d6a018;border:1px solid #45d6a044;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700;margin-inline-start:6px}.month-stepper{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 6px}.step-btn{width:38px;height:38px;border:1px solid #8b72ff88;border-radius:10px;background:#8b72ff18;color:#fff;font-size:24px;line-height:1;cursor:pointer}.step-btn:hover{background:#8b72ff44}.month-count{font-size:20px;font-weight:800;min-width:100px;text-align:center}.month-total{font-size:13px;color:#c9bbff;text-align:center;margin:0 0 16px}.canva-note{display:inline-flex;gap:7px;align-items:center;color:#cfc5ff;font-size:12px;font-weight:700;margin-top:12px}.price small{font-size:15px;color:var(--muted);font-weight:500}.plan-note{color:var(--muted);font-size:12px;margin-bottom:19px}
     .plan ul{list-style:none;padding:0;margin:0 0 22px;color:#d5d5df;font-size:14px}.plan li{margin:8px 0}.plan li:before{content:"✓";color:var(--green);margin-left:9px;font-weight:800}
     .plan .primary{width:100%;padding:11px}
     .details{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:10px auto 0}.detail{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;text-align:center}.detail b{display:block;margin-bottom:4px}.detail p{font-size:12px;color:var(--muted);margin:0}
@@ -42,7 +42,7 @@
     .social-whatsapp{background:#20bd65;color:#fff;--glow:#20bd65}.social-facebook{background:#1877f2;color:#fff;--glow:#1877f2}
     @keyframes socialGlow{from{box-shadow:0 0 7px var(--glow),0 0 15px var(--glow),0 7px 24px #0008}to{box-shadow:0 0 15px var(--glow),0 0 34px var(--glow),0 0 48px var(--glow),0 7px 24px #0008}}
     .email-help{font-size:11px;color:var(--muted);margin-top:2px}
-    @media(max-width:650px){.hero{padding:65px 0 45px}.plans{grid-template-columns:1fr}.details{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.order{padding:22px}.nav small{display:none}}
+    @media(max-width:850px){.plans{grid-template-columns:1fr 1fr}}@media(max-width:650px){.hero{padding:65px 0 45px}.plans{grid-template-columns:1fr}.details{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.order{padding:22px}.nav small{display:none}}
   </style>
 </head>
 <body>
@@ -58,7 +58,7 @@
       <section class="hero">
         <div class="eyebrow">✦ Canva Pro</div>
         <h1>خلّي أفكارك تظهر<br><span>بأفضل شكل</span></h1>
-        <p>ابدأ تصميماتك باحتراف مع Canva Pro. اختار الباقة المناسبة وابعت طلبك، وفريق Value Digital هيتواصل معاك على واتساب.</p>
+        <p>اشتراك <strong>Canva Pro</strong> يفتحلك أدوات التصميم الاحترافية، القوالب المميزة، ومميزات الذكاء الاصطناعي. اختار مدة اشتراكك من Value Digital وابعت طلبك بسهولة.</p><div class="canva-note">✦ Canva Pro — أدواتك الإبداعية في مكان واحد</div>
         <a class="primary" href="#plans">شوف الباقات <span>←</span></a>
         <div class="trust"><span>تفعيل ومتابعة</span><span>دعم فني</span><span>خطوات طلب سهلة</span></div>
       </section>
@@ -68,13 +68,13 @@
         <div class="plans">
           <article class="plan">
             <h3>باقة السنة</h3><div class="duration">اشتراك لمدة 12 شهر</div>
-            <div class="price">49 <small>جنيه</small></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
+            <div class="price"><span class="old-price">120 جنيه</span>49 <small>جنيه</small> <span class="discount-label">توفير 59%</span></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
             <ul><li>Canva Pro لمدة سنة</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="سنة واحدة - 49 جنيه">اطلب الباقة</a>
           </article>
           <article class="plan featured">
             <div class="plan-tag">قيمة أفضل</div><h3>باقة 3 سنوات</h3><div class="duration">اشتراك لمدة 36 شهر</div>
-            <div class="price">79 <small>جنيه</small></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
+            <div class="price"><span class="old-price">360 جنيه</span>79 <small>جنيه</small> <span class="discount-label">توفير 78%</span></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
             <ul><li>Canva Pro لمدة 3 سنوات</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="ثلاث سنوات - 79 جنيه">اطلب الباقة</a>
           </article>
@@ -125,9 +125,30 @@
 
     document.querySelectorAll(".choose-plan").forEach(link => {
       link.addEventListener("click", () => {
-        document.getElementById("plan").value = link.dataset.plan;
+        const planSelect = document.getElementById("plan");
+        if(link.id === "chooseMonthly") {
+          let option = planSelect.querySelector('[data-month-option="true"]');
+          if(!option){ option = document.createElement("option"); option.dataset.monthOption = "true"; planSelect.appendChild(option); }
+          option.value = link.dataset.plan;
+          option.textContent = "Canva Pro — " + link.dataset.plan;
+          planSelect.value = option.value;
+        } else {
+          planSelect.value = link.dataset.plan;
+        }
       });
     });
+
+    let monthQuantity = 1;
+    const monthWords = n => n === 1 ? "شهر واحد" : n === 2 ? "شهرين" : n + " شهور";
+    const updateMonthPrice = () => {
+      const total = monthQuantity * 10;
+      document.getElementById("monthCount").textContent = monthWords(monthQuantity);
+      document.getElementById("monthTotalPrice").textContent = total;
+      document.getElementById("monthTotalLabel").textContent = "الإجمالي: " + total + " جنيه";
+      document.getElementById("chooseMonthly").dataset.plan = monthWords(monthQuantity) + " - " + total + " جنيه";
+    };
+    document.getElementById("monthPlus").addEventListener("click", () => { monthQuantity++; updateMonthPrice(); });
+    document.getElementById("monthMinus").addEventListener("click", () => { if(monthQuantity > 1){ monthQuantity--; updateMonthPrice(); } });
 
     const form = document.getElementById("orderForm");
     const statusBox = document.getElementById("formStatus");
