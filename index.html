@@ -166,6 +166,7 @@
       document.getElementById("monthTotalLabel").textContent = "الإجمالي: " + total + " جنيه";
       document.getElementById("chooseMonthly").dataset.plan = monthWords(monthQuantity) + " - " + total + " جنيه";
     };
+    updateMonthPrice(); // مزامنة الباقة الافتراضية مع 3 شهور قبل إرسال أي طلب.
     document.getElementById("monthPlus").addEventListener("click", () => { monthQuantity++; updateMonthPrice(); });
     document.getElementById("monthMinus").addEventListener("click", () => { if(monthQuantity > 3){ monthQuantity--; updateMonthPrice(); } });
 
