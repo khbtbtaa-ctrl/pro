@@ -80,15 +80,6 @@
 
       <section id="plans">
         <div class="section-head"><h2>اختار باقتك</h2><p>أسعار واضحة، ومن غير دفع إلكتروني على الموقع.</p></div>
-        <article class="plan monthly-plan">
-            <div class="monthly-layout"><div><div class="plan-tag">اشتراك مرن</div><h3>باقة الشهر</h3><div class="duration">10 جنيه لكل شهر</div>
-            <div class="price"><span id="monthTotalPrice">30</span> <small>جنيه</small></div>
-            <div class="plan-note">زود أو قلل عدد الشهور، والسعر بيتحسب تلقائيًا.</div></div>
-            <div class="monthly-controls"><div class="month-stepper" aria-label="عدد شهور الاشتراك"><button class="step-btn" id="monthMinus" type="button" aria-label="تقليل شهر">−</button><span class="month-count" id="monthCount">3 شهور</span><button class="step-btn" id="monthPlus" type="button" aria-label="زيادة شهر">+</button></div>
-            <div class="month-total" id="monthTotalLabel">الإجمالي: 30 جنيه</div><div id="monthMinimumNotice" class="error" style="display:none;font-size:13px;margin-top:8px" role="alert"></div></div></div>
-            <ul><li>Canva Pro حسب عدد الشهور</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
-            <a class="primary choose-plan" href="#order" id="chooseMonthly" data-plan="شهر واحد - 10 جنيه">اطلب الباقة</a>
-          </article>
         <div class="plans">
           <article class="plan long-plan">
             <h3>باقة السنة</h3><div class="duration">اشتراك لمدة 12 شهر</div>
@@ -121,7 +112,7 @@
           <details><summary>هل الاشتراك على حسابي الشخصي؟</summary><p>أيوه، بنفعّل الاشتراك على حساب Canva المرتبط بالإيميل اللي هتكتبه في الطلب.</p></details>
           <details><summary>التفعيل بياخد وقت قد إيه؟</summary><p>بعد ما تبعت الطلب، هنتواصل معاك على واتساب لمراجعة البيانات وإتمام التفعيل.</p></details>
           <details><summary>إزاي بيتم الدفع؟</summary><p>مفيش دفع على الموقع؛ تفاصيل الدفع هتكون معاك على واتساب بعد التفعيل.</p></details>
-          <details><summary>هل أقدر أختار مدة الاشتراك؟</summary><p>تقدر تختار الاشتراك الشهري بحد أدنى 3 شهور، أو باقة السنة، أو باقة 3 سنوات.</p></details>
+          <details><summary>هل أقدر أختار مدة الاشتراك؟</summary><p>تقدر تختار باقة السنة أو باقة 3 سنوات حسب المدة المناسبة ليك.</p></details>
           <details><summary>لو واجهتني مشكلة أعمل إيه؟</summary><p>تقدر تتواصل معانا على واتساب، وفريق Value Digital هيساعدك.</p></details>
         </div>
       </section>
@@ -160,42 +151,10 @@
     document.getElementById("year").textContent = new Date().getFullYear();
 
     document.querySelectorAll(".choose-plan").forEach(link => {
-      link.addEventListener("click", (event) => {
-        if(link.id === "chooseMonthly" && monthQuantity < 3) {
-          event.preventDefault();
-          const notice = document.getElementById("monthMinimumNotice");
-          notice.textContent = "أقل مدة اشتراك 3 شهور. زوّد المدة لثلاث شهور على الأقل عشان تكمل الطلب.";
-          notice.style.display = "block";
-          notice.scrollIntoView({behavior:"smooth",block:"center"});
-          return;
-        }
-        const notice = document.getElementById("monthMinimumNotice");
-        if(notice) notice.style.display = "none";
-        const planSelect = document.getElementById("plan");
-        if(link.id === "chooseMonthly") {
-          let option = planSelect.querySelector('[data-month-option="true"]');
-          if(!option){ option = document.createElement("option"); option.dataset.monthOption = "true"; planSelect.appendChild(option); }
-          option.value = link.dataset.plan;
-          option.textContent = "Canva Pro — " + link.dataset.plan;
-          planSelect.value = option.value;
-        } else {
-          planSelect.value = link.dataset.plan;
-        }
+      link.addEventListener("click", () => {
+        document.getElementById("plan").value = link.dataset.plan;
       });
     });
-
-    let monthQuantity = 3;
-    const monthWords = n => n === 1 ? "شهر واحد" : n === 2 ? "شهرين" : n + " شهور";
-    const updateMonthPrice = () => {
-      const total = monthQuantity * 10;
-      document.getElementById("monthCount").textContent = monthWords(monthQuantity);
-      document.getElementById("monthTotalPrice").textContent = total;
-      document.getElementById("monthTotalLabel").textContent = "الإجمالي: " + total + " جنيه";
-      document.getElementById("chooseMonthly").dataset.plan = monthWords(monthQuantity) + " - " + total + " جنيه";
-    };
-    updateMonthPrice(); // مزامنة الباقة الافتراضية مع 3 شهور قبل إرسال أي طلب.
-    document.getElementById("monthPlus").addEventListener("click", () => { monthQuantity++; updateMonthPrice(); });
-    document.getElementById("monthMinus").addEventListener("click", () => { if(monthQuantity > 3){ monthQuantity--; updateMonthPrice(); } });
 
     const form = document.getElementById("orderForm");
     const statusBox = document.getElementById("formStatus");
