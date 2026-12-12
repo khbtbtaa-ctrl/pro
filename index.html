@@ -44,9 +44,21 @@
     @keyframes socialGlow{from{box-shadow:0 0 7px var(--glow),0 0 15px var(--glow),0 7px 24px #0008}to{box-shadow:0 0 15px var(--glow),0 0 34px var(--glow),0 0 48px var(--glow),0 7px 24px #0008}}
     .email-help{font-size:11px;color:var(--muted);margin-top:2px}
     @media(max-width:650px){.hero{padding:65px 0 45px}.plans{grid-template-columns:1fr}.monthly-layout{grid-template-columns:1fr}.monthly-controls{min-width:0}.details{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.order{padding:22px}.nav small{display:none}}
+  
+    .coupon-success-overlay{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;padding:22px;background:rgba(4,7,14,.76);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}.coupon-success-overlay.show{opacity:1;visibility:visible}.coupon-success-card{width:min(100%,390px);padding:30px 24px 25px;text-align:center;background:linear-gradient(145deg,#171f2a,#10151f 72%);border:1px solid rgba(90,230,181,.34);border-radius:23px;box-shadow:0 24px 90px #000a,0 0 45px rgba(38,205,151,.13);transform:translateY(18px) scale(.96);transition:transform .3s cubic-bezier(.2,.8,.2,1)}.coupon-success-overlay.show .coupon-success-card{transform:translateY(0) scale(1)}.coupon-success-icon{width:76px;height:76px;margin:0 auto 17px;border-radius:50%;display:grid;place-items:center;color:#09251d;background:linear-gradient(145deg,#8df5c8,#39ce9b);box-shadow:0 0 0 9px rgba(69,219,164,.09),0 10px 35px rgba(38,205,151,.22)}.coupon-success-icon svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.coupon-success-card h2{margin:0 0 9px;color:#fff;font-size:23px;font-weight:900}.coupon-success-card p{margin:0;color:#c2cbd5;font-size:14px;line-height:1.8}.coupon-success-card .coupon-success-code{display:inline-block;margin-top:15px;padding:8px 15px;border:1px dashed rgba(115,237,190,.55);border-radius:10px;background:rgba(62,203,151,.09);color:#8df5c8;font-size:15px;font-weight:900;letter-spacing:1.4px}.coupon-success-close{width:100%;margin-top:21px;padding:12px;border:0;border-radius:11px;background:#25a879;color:#fff;font:inherit;font-weight:800;cursor:pointer}.coupon-success-close:hover{background:#2bc18b}
+    @media(prefers-reduced-motion:reduce){.coupon-success-overlay,.coupon-success-card{transition:none}}
   </style>
 </head>
 <body>
+  <div class="coupon-success-overlay" id="couponSuccessOverlay" aria-hidden="true">
+    <div class="coupon-success-card" role="status" aria-live="assertive" aria-labelledby="couponSuccessTitle" aria-describedby="couponSuccessText">
+      <div class="coupon-success-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg></div>
+      <h2 id="couponSuccessTitle">تم تفعيل الكوبون بنجاح!</h2>
+      <p id="couponSuccessText">مبروك! الخصم اتفعّل، وتقدر تكمل طلبك بالسعر المخفّض.</p>
+      <div class="coupon-success-code">VALUE93</div>
+      <button class="coupon-success-close" type="button" id="couponSuccessClose">تمام، كمّل طلبك</button>
+    </div>
+  </div>
   <header>
     <div class="wrap nav">
       <a class="brand" href="#"><span class="brand-mark">V</span><span>Value Digital</span></a>
@@ -165,6 +177,24 @@
         el.className = "coupon-feedback " + type;
       });
     }
+    const couponSuccessOverlay = document.getElementById("couponSuccessOverlay");
+    const couponSuccessClose = document.getElementById("couponSuccessClose");
+    let couponSuccessTimer;
+    function showCouponSuccess() {
+      couponSuccessOverlay.classList.add("show");
+      couponSuccessOverlay.setAttribute("aria-hidden", "false");
+      clearTimeout(couponSuccessTimer);
+      couponSuccessTimer = setTimeout(closeCouponSuccess, 3600);
+    }
+    function closeCouponSuccess() {
+      couponSuccessOverlay.classList.remove("show");
+      couponSuccessOverlay.setAttribute("aria-hidden", "true");
+      clearTimeout(couponSuccessTimer);
+    }
+    couponSuccessClose.addEventListener("click", closeCouponSuccess);
+    couponSuccessOverlay.addEventListener("click", event => { if (event.target === couponSuccessOverlay) closeCouponSuccess(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape") closeCouponSuccess(); });
+
     function applyCoupon(input) {
       const code = input.value.trim().toUpperCase();
       if (code !== COUPON_CODE) {
@@ -175,7 +205,8 @@
         couponExpiresAt = Date.now() + COUPON_DURATION_MS;
         localStorage.setItem(COUPON_STORAGE_KEY, String(couponExpiresAt));
       }
-      showCouponMessage("تم تفعيل السعر الخاص بنجاح. تقدر تكمل طلبك بالسعر الموضح فوق.", "success");
+      couponFeedbacks.forEach(el => { el.textContent = ""; el.className = "coupon-feedback"; });
+      showCouponSuccess();
     }
     couponButtons.forEach((button, index) => button.addEventListener("click", () => applyCoupon(couponInputs[index])));
     couponInputs.forEach(input => input.addEventListener("keydown", event => {
