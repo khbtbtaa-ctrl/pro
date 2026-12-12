@@ -28,7 +28,7 @@
     .plan h3{font-size:19px;margin:0 0 8px}.duration{color:var(--muted);font-size:13px}.price{font-size:43px;font-weight:800;line-height:1.35;margin:18px 0 4px}.old-price{font-size:15px;color:#85889b;text-decoration:line-through;margin-inline-end:8px;font-weight:600}.discount-label{display:inline-block;color:#72e2b6;background:#45d6a018;border:1px solid #45d6a044;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700;margin-inline-start:6px}.month-stepper{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 6px}.step-btn{width:38px;height:38px;border:1px solid #8b72ff88;border-radius:10px;background:#8b72ff18;color:#fff;font-size:24px;line-height:1;cursor:pointer}.step-btn:hover{background:#8b72ff44}.month-count{font-size:20px;font-weight:800;min-width:100px;text-align:center}.month-total{font-size:13px;color:#c9bbff;text-align:center;margin:0 0 16px}.canva-note{display:inline-flex;gap:7px;align-items:center;color:#cfc5ff;font-size:12px;font-weight:700;margin-top:12px}.price small{font-size:15px;color:var(--muted);font-weight:500}.plan-note{color:var(--muted);font-size:12px;margin-bottom:19px}
     .plan ul{list-style:none;padding:0;margin:0 0 22px;color:#d5d5df;font-size:14px}.plan li{margin:8px 0}.plan li:before{content:"✓";color:var(--green);margin-left:9px;font-weight:800}
     .plan .primary{width:100%;padding:11px}
-    .coupon-box{max-width:900px;margin:22px auto 0;padding:22px;background:linear-gradient(145deg,#1c1d2c,#141722);border:1px solid #8b72ff66;border-radius:18px}.coupon-row{display:flex;gap:10px;align-items:center}.coupon-row input{flex:1}.coupon-row button{white-space:nowrap;border:0;cursor:pointer;font:inherit;font-weight:800;padding:12px 20px;border-radius:10px;background:var(--purple);color:#fff}.coupon-message{font-size:13px;margin:10px 0 0;min-height:22px}.coupon-message.success{color:var(--green)}.coupon-message.error{color:#ff8f9c}.coupon-timer{display:none;margin-top:10px;color:#d5caff;font-weight:700;font-size:14px}.coupon-active .coupon-timer{display:block}@media(max-width:480px){.coupon-row{flex-direction:column;align-items:stretch}.coupon-row button{width:100%}}
+    .coupon-inline{display:grid;grid-template-columns:1fr auto;gap:8px;margin:14px 0 18px;padding:12px;background:#0e1019;border:1px solid #8b72ff55;border-radius:12px}.coupon-inline .coupon-input{min-width:0;padding:10px}.coupon-inline .coupon-apply{border:0;border-radius:9px;padding:8px 15px;background:var(--purple);color:#fff;font:inherit;font-weight:800;cursor:pointer}.coupon-feedback,.coupon-countdown{grid-column:1/-1;font-size:12px;min-height:18px}.coupon-feedback.success{color:var(--green)}.coupon-feedback.error{color:#ff8f9c}.coupon-countdown{color:#d5caff;font-weight:700}.offer-price{color:#fff}.price .old-price{font-size:15px}.price .offer-price{font-size:43px;font-weight:800}
     .details{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:10px auto 0}.detail{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;text-align:center}.detail b{display:block;margin-bottom:4px}.detail p{font-size:12px;color:var(--muted);margin:0}
     .order{max-width:700px;margin:0 auto;background:linear-gradient(160deg,#191b29,#12141e);border:1px solid var(--line);border-radius:22px;padding:30px}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#d8d8e3;font-weight:700}
@@ -84,22 +84,18 @@
         <div class="plans">
           <article class="plan long-plan">
             <h3>باقة السنة</h3><div class="duration">اشتراك لمدة 12 شهر</div>
-            <div class="price"><span class="old-price">700 جنيه</span><span class="offer-price" data-offer="49">700</span> <small>جنيه</small> <span class="discount-label offer-label" hidden>خصم 93%</span></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
+            <div class="price"><span class="old-price">700 جنيه</span><span class="offer-price" data-offer="49" hidden>49</span> <small class="offer-currency" hidden>جنيه</small> <span class="discount-label offer-label" hidden>خصم 93%</span></div>
+            <div class="coupon-inline"><input class="coupon-input" type="text" autocomplete="off" placeholder="كود الخصم"><button class="coupon-apply" type="button">تطبيق</button><div class="coupon-feedback" role="status" aria-live="polite"></div><div class="coupon-countdown"></div></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
             <ul><li>Canva Pro لمدة سنة</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="سنة واحدة - 49 جنيه">اطلب الباقة</a>
           </article>
           <article class="plan long-plan featured">
             <div class="plan-tag">قيمة أفضل</div><h3>باقة 3 سنوات</h3><div class="duration">اشتراك لمدة 36 شهر</div>
-            <div class="price"><span class="old-price">1200 جنيه</span><span class="offer-price" data-offer="79">1200</span> <small>جنيه</small> <span class="discount-label offer-label" hidden>خصم 93.4%</span></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
+            <div class="price"><span class="old-price">1200 جنيه</span><span class="offer-price" data-offer="79" hidden>79</span> <small class="offer-currency" hidden>جنيه</small> <span class="discount-label offer-label" hidden>خصم 93.4%</span></div>
+            <div class="coupon-inline"><input class="coupon-input" type="text" autocomplete="off" placeholder="كود الخصم"><button class="coupon-apply" type="button">تطبيق</button><div class="coupon-feedback" role="status" aria-live="polite"></div><div class="coupon-countdown"></div></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
             <ul><li>Canva Pro لمدة 3 سنوات</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="ثلاث سنوات - 79 جنيه">اطلب الباقة</a>
           </article>
-        </div>
-        <div class="coupon-box" id="couponBox">
-          <div class="section-head" style="margin-bottom:12px"><h2 style="font-size:21px">معاك كود خصم؟</h2><p>ادخل الكوبون لتفعيل أسعار العرض لمدة 6 ساعات.</p></div>
-          <div class="coupon-row"><input id="couponCode" type="text" autocomplete="off" placeholder="اكتب كود الخصم"><button id="applyCoupon" type="button">تطبيق الكوبون</button></div>
-          <div id="couponMessage" class="coupon-message" role="status" aria-live="polite"></div>
-          <div id="couponTimer" class="coupon-timer"></div>
         </div>
       </section>
 
@@ -160,20 +156,72 @@
 
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const couponBox = document.getElementById("couponBox");
-    const couponInput = document.getElementById("couponCode");
-    const couponMessage = document.getElementById("couponMessage");
-    const couponTimer = document.getElementById("couponTimer");
-    const applyCouponButton = document.getElementById("applyCoupon");
+    const couponInputs = document.querySelectorAll(".coupon-input");
+    const couponButtons = document.querySelectorAll(".coupon-apply");
+    const couponFeedbacks = document.querySelectorAll(".coupon-feedback");
+    const couponCountdowns = document.querySelectorAll(".coupon-countdown");
     let couponInterval = null;
     let couponExpiresAt = Number(localStorage.getItem(COUPON_STORAGE_KEY) || 0);
 
+    function setCouponMessages(message, type) {
+      couponFeedbacks.forEach(el => { el.textContent = message; el.className = "coupon-feedback " + type; });
+    }
     function renderPrices(active) {
-      document.querySelectorAll(".offer-price").forEach(price => {
-        price.textContent = active ? price.dataset.offer : (price.dataset.offer === "49" ? "700" : "1200");
-      });
-      document.querySelectorAll(".offer-label").forEach(label => label.hidden = !active);
+      document.querySelectorAll(".offer-price").forEach(el => el.hidden = !active);
+      document.querySelectorAll(".offer-currency").forEach(el => el.hidden = !active);
+      document.querySelectorAll(".offer-label").forEach(el => el.hidden = !active);
       document.querySelectorAll(".choose-plan").forEach(link => {
+        const annual = link.dataset.plan.indexOf("سنة واحدة") === 0;
+        link.dataset.plan = active ? (annual ? "سنة واحدة - 49 جنيه" : "ثلاث سنوات - 79 جنيه") : (annual ? "سنة واحدة - 700 جنيه" : "ثلاث سنوات - 1200 جنيه");
+        link.textContent = active ? "اطلب الباقة بالسعر المخفّض" : "اطلب الباقة";
+      });
+      document.getElementById("plan").innerHTML = active
+        ? '<option value="">اختار الباقة</option><option value="سنة واحدة - 49 جنيه">سنة واحدة — 49 جنيه</option><option value="ثلاث سنوات - 79 جنيه">ثلاث سنوات — 79 جنيه</option>'
+        : '<option value="">اختار الباقة</option><option value="سنة واحدة - 700 جنيه">سنة واحدة — 700 جنيه</option><option value="ثلاث سنوات - 1200 جنيه">ثلاث سنوات — 1200 جنيه</option>';
+    }
+    function updateCouponTimer() {
+      const remaining = couponExpiresAt - Date.now();
+      if (remaining <= 0) {
+        couponExpiresAt = 0;
+        localStorage.removeItem(COUPON_STORAGE_KEY);
+        renderPrices(false);
+        setCouponMessages("انتهت مدة الخصم. أدخل الكوبون مرة أخرى لتفعيله لمدة 6 ساعات.", "error");
+        couponCountdowns.forEach(el => el.textContent = "");
+        if (couponInterval) clearInterval(couponInterval);
+        return;
+      }
+      const h = Math.floor(remaining / 3600000);
+      const m = Math.floor((remaining % 3600000) / 60000);
+      const sec = Math.floor((remaining % 60000) / 1000);
+      const timer = "الخصم متاح لمدة " + String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
+      couponCountdowns.forEach(el => el.textContent = timer);
+    }
+    function applyCoupon(input) {
+      const code = input.value.trim().toUpperCase();
+      if (code !== COUPON_CODE) {
+        setCouponMessages("الكوبون غير صحيح. تأكد من كتابة الكود.", "error");
+        return;
+      }
+      if (couponExpiresAt <= Date.now()) couponExpiresAt = Date.now() + COUPON_DURATION_MS;
+      localStorage.setItem(COUPON_STORAGE_KEY, String(couponExpiresAt));
+      renderPrices(true);
+      setCouponMessages("تم تفعيل الكوبون! ظهرت لك أسعار الخصم.", "success");
+      updateCouponTimer();
+      if (couponInterval) clearInterval(couponInterval);
+      couponInterval = setInterval(updateCouponTimer, 1000);
+    }
+    couponButtons.forEach((button, i) => button.addEventListener("click", () => applyCoupon(couponInputs[i])));
+    couponInputs.forEach(input => input.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); applyCoupon(input); } }));
+    if (couponExpiresAt > Date.now()) {
+      renderPrices(true);
+      setCouponMessages("الكوبون مفعّل بالفعل على هذا المتصفح.", "success");
+      updateCouponTimer();
+      couponInterval = setInterval(updateCouponTimer, 1000);
+    } else {
+      renderPrices(false);
+    }
+
+    document.querySelectorAll(".choose-plan").forEach(link => {
         const annual = link.dataset.plan.indexOf("سنة واحدة") === 0;
         link.dataset.plan = active ? (annual ? "سنة واحدة - 49 جنيه" : "ثلاث سنوات - 79 جنيه") : (annual ? "سنة واحدة - 700 جنيه" : "ثلاث سنوات - 1200 جنيه");
         link.textContent = active ? "اطلب الباقة بالسعر المخفّض" : "اطلب الباقة";
