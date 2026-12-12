@@ -184,15 +184,20 @@
       couponSuccessOverlay.classList.add("show");
       couponSuccessOverlay.setAttribute("aria-hidden", "false");
       clearTimeout(couponSuccessTimer);
-      couponSuccessTimer = setTimeout(closeCouponSuccess, 3600);
+      couponSuccessTimer = setTimeout(() => closeCouponSuccess(true), 2200);
     }
-    function closeCouponSuccess() {
+    function closeCouponSuccess(goToForm = false) {
       couponSuccessOverlay.classList.remove("show");
       couponSuccessOverlay.setAttribute("aria-hidden", "true");
       clearTimeout(couponSuccessTimer);
+      if (goToForm) {
+        const orderSection = document.getElementById("order");
+        orderSection.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => document.getElementById("customerEmail").focus({ preventScroll: true }), 650);
+      }
     }
-    couponSuccessClose.addEventListener("click", closeCouponSuccess);
-    couponSuccessOverlay.addEventListener("click", event => { if (event.target === couponSuccessOverlay) closeCouponSuccess(); });
+    couponSuccessClose.addEventListener("click", () => closeCouponSuccess(true));
+    couponSuccessOverlay.addEventListener("click", event => { if (event.target === couponSuccessOverlay) closeCouponSuccess(true); });
     document.addEventListener("keydown", event => { if (event.key === "Escape") closeCouponSuccess(); });
 
     function applyCoupon(input) {
