@@ -28,7 +28,7 @@
     .plan h3{font-size:19px;margin:0 0 8px}.duration{color:var(--muted);font-size:13px}.price{font-size:43px;font-weight:800;line-height:1.35;margin:18px 0 4px}.old-price{font-size:15px;color:#85889b;text-decoration:line-through;margin-inline-end:8px;font-weight:600}.discount-label{display:inline-block;color:#72e2b6;background:#45d6a018;border:1px solid #45d6a044;border-radius:7px;padding:2px 8px;font-size:11px;font-weight:700;margin-inline-start:6px}.month-stepper{display:flex;align-items:center;justify-content:center;gap:16px;margin:18px 0 6px}.step-btn{width:38px;height:38px;border:1px solid #8b72ff88;border-radius:10px;background:#8b72ff18;color:#fff;font-size:24px;line-height:1;cursor:pointer}.step-btn:hover{background:#8b72ff44}.month-count{font-size:20px;font-weight:800;min-width:100px;text-align:center}.month-total{font-size:13px;color:#c9bbff;text-align:center;margin:0 0 16px}.canva-note{display:inline-flex;gap:7px;align-items:center;color:#cfc5ff;font-size:12px;font-weight:700;margin-top:12px}.price small{font-size:15px;color:var(--muted);font-weight:500}.plan-note{color:var(--muted);font-size:12px;margin-bottom:19px}
     .plan ul{list-style:none;padding:0;margin:0 0 22px;color:#d5d5df;font-size:14px}.plan li{margin:8px 0}.plan li:before{content:"✓";color:var(--green);margin-left:9px;font-weight:800}
     .plan .primary{width:100%;padding:11px}
-    .coupon-inline{display:grid;grid-template-columns:1fr auto;gap:8px;margin:14px 0 18px;padding:12px;background:#0e1019;border:1px solid #8b72ff55;border-radius:12px}.coupon-inline .coupon-input{min-width:0;padding:10px}.coupon-inline .coupon-apply{border:0;border-radius:9px;padding:8px 15px;background:var(--purple);color:#fff;font:inherit;font-weight:800;cursor:pointer}.coupon-feedback,.coupon-countdown{grid-column:1/-1;font-size:12px;min-height:18px}.coupon-feedback.success{color:var(--green)}.coupon-feedback.error{color:#ff8f9c}.coupon-countdown{color:#d5caff;font-weight:700}.offer-price{color:#fff}.price .old-price{font-size:15px}.price .offer-price{font-size:43px;font-weight:800}
+    .coupon-inline{display:grid;grid-template-columns:1fr auto;gap:8px;margin:14px 0 18px;padding:12px;background:#0e1019;border:1px solid #8b72ff55;border-radius:12px}.coupon-inline .coupon-input{min-width:0;padding:10px}.coupon-inline .coupon-apply{border:0;border-radius:9px;padding:8px 15px;background:var(--purple);color:#fff;font:inherit;font-weight:800;cursor:pointer}.coupon-feedback,.coupon-countdown{grid-column:1/-1;font-size:12px;min-height:18px}.coupon-feedback.success{color:var(--green)}.coupon-feedback.error{color:#ff8f9c}.coupon-countdown{display:none;color:#d5caff;font-weight:700}.saving-line{font-size:13px;color:#b8ffe7;margin:-2px 0 12px}.saving-line b{display:inline-block;direction:ltr;background:#35c99b20;border:1px dashed #48dcb477;border-radius:6px;padding:1px 8px;margin-inline-start:4px;color:#d4ffef}.coupon-inline{border-color:#48dcb477}.coupon-inline .coupon-apply{background:#168f75}.coupon-inline .coupon-apply:hover{background:#20a987}.offer-price{color:#fff}.price .old-price{font-size:15px}.price .offer-price{font-size:43px;font-weight:800}
     .details{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:900px;margin:10px auto 0}.detail{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:19px;text-align:center}.detail b{display:block;margin-bottom:4px}.detail p{font-size:12px;color:var(--muted);margin:0}
     .order{max-width:700px;margin:0 auto;background:linear-gradient(160deg,#191b29,#12141e);border:1px solid var(--line);border-radius:22px;padding:30px}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}.field label{font-size:13px;color:#d8d8e3;font-weight:700}
@@ -84,14 +84,14 @@
         <div class="plans">
           <article class="plan long-plan">
             <h3>باقة السنة</h3><div class="duration">اشتراك لمدة 12 شهر</div>
-            <div class="price"><span class="old-price">700 جنيه</span><span class="offer-price" data-offer="49" hidden>49</span> <small class="offer-currency" hidden>جنيه</small> <span class="discount-label offer-label" hidden>خصم 93%</span></div>
-            <div class="coupon-inline"><input class="coupon-input" type="text" autocomplete="off" placeholder="كود الخصم"><button class="coupon-apply" type="button">تطبيق</button><div class="coupon-feedback" role="status" aria-live="polite"></div><div class="coupon-countdown"></div></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
+            <div class="price"><span class="old-price">700 جنيه</span><span class="offer-price">49</span> <small>جنيه</small></div><div class="saving-line">وفّر 651 جنيه مع كود العرض <b>VALUE93</b></div>
+            <div class="coupon-inline"><input class="coupon-input" type="text" autocomplete="off" placeholder="اكتب VALUE93 لتأكيد السعر"><button class="coupon-apply" type="button">تفعيل العرض</button><div class="coupon-feedback" role="status" aria-live="polite"></div><div class="coupon-countdown"></div></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
             <ul><li>Canva Pro لمدة سنة</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="سنة واحدة - 49 جنيه">اطلب الباقة</a>
           </article>
           <article class="plan long-plan featured">
             <div class="plan-tag">قيمة أفضل</div><h3>باقة 3 سنوات</h3><div class="duration">اشتراك لمدة 36 شهر</div>
-            <div class="price"><span class="old-price">1200 جنيه</span><span class="offer-price" data-offer="79" hidden>79</span> <small class="offer-currency" hidden>جنيه</small> <span class="discount-label offer-label" hidden>خصم 93.4%</span></div>
+            <div class="price"><span class="old-price">1200 جنيه</span><span class="offer-price">79</span> <small>جنيه</small></div><div class="saving-line">وفّر 1121 جنيه مع كود العرض <b>VALUE93</b></div>
             <div class="coupon-inline"><input class="coupon-input" type="text" autocomplete="off" placeholder="كود الخصم"><button class="coupon-apply" type="button">تطبيق</button><div class="coupon-feedback" role="status" aria-live="polite"></div><div class="coupon-countdown"></div></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
             <ul><li>Canva Pro لمدة 3 سنوات</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="ثلاث سنوات - 79 جنيه">اطلب الباقة</a>
@@ -148,174 +148,82 @@
   <footer><div class="wrap">© <span id="year"></span> Value Digital. جميع الحقوق محفوظة.</div></footer>
 
   <script>
-    // رقم واتساب Value Digital بصيغة دولية.
     const WHATSAPP_NUMBER = "201105456815";
     const COUPON_CODE = "VALUE93";
     const COUPON_DURATION_MS = 6 * 60 * 60 * 1000;
     const COUPON_STORAGE_KEY = "valueDigitalCouponExpiresAt";
-
     document.getElementById("year").textContent = new Date().getFullYear();
 
-    const couponInputs = document.querySelectorAll(".coupon-input");
-    const couponButtons = document.querySelectorAll(".coupon-apply");
-    const couponFeedbacks = document.querySelectorAll(".coupon-feedback");
-    const couponCountdowns = document.querySelectorAll(".coupon-countdown");
-    let couponInterval = null;
     let couponExpiresAt = Number(localStorage.getItem(COUPON_STORAGE_KEY) || 0);
+    const couponInputs = document.querySelectorAll(".coupon-input");
+    const couponFeedbacks = document.querySelectorAll(".coupon-feedback");
+    const couponButtons = document.querySelectorAll(".coupon-apply");
 
-    function setCouponMessages(message, type) {
-      couponFeedbacks.forEach(el => { el.textContent = message; el.className = "coupon-feedback " + type; });
-    }
-    function renderPrices(active) {
-      document.querySelectorAll(".offer-price").forEach(el => el.hidden = !active);
-      document.querySelectorAll(".offer-currency").forEach(el => el.hidden = !active);
-      document.querySelectorAll(".offer-label").forEach(el => el.hidden = !active);
-      document.querySelectorAll(".choose-plan").forEach(link => {
-        const annual = link.dataset.plan.indexOf("سنة واحدة") === 0;
-        link.dataset.plan = active ? (annual ? "سنة واحدة - 49 جنيه" : "ثلاث سنوات - 79 جنيه") : (annual ? "سنة واحدة - 700 جنيه" : "ثلاث سنوات - 1200 جنيه");
-        link.textContent = active ? "اطلب الباقة بالسعر المخفّض" : "اطلب الباقة";
+    function showCouponMessage(message, type) {
+      couponFeedbacks.forEach(el => {
+        el.textContent = message;
+        el.className = "coupon-feedback " + type;
       });
-      document.getElementById("plan").innerHTML = active
-        ? '<option value="">اختار الباقة</option><option value="سنة واحدة - 49 جنيه">سنة واحدة — 49 جنيه</option><option value="ثلاث سنوات - 79 جنيه">ثلاث سنوات — 79 جنيه</option>'
-        : '<option value="">اختار الباقة</option><option value="سنة واحدة - 700 جنيه">سنة واحدة — 700 جنيه</option><option value="ثلاث سنوات - 1200 جنيه">ثلاث سنوات — 1200 جنيه</option>';
-    }
-    function updateCouponTimer() {
-      const remaining = couponExpiresAt - Date.now();
-      if (remaining <= 0) {
-        couponExpiresAt = 0;
-        localStorage.removeItem(COUPON_STORAGE_KEY);
-        renderPrices(false);
-        setCouponMessages("انتهت مدة الخصم. أدخل الكوبون مرة أخرى لتفعيله لمدة 6 ساعات.", "error");
-        couponCountdowns.forEach(el => el.textContent = "");
-        if (couponInterval) clearInterval(couponInterval);
-        return;
-      }
-      const h = Math.floor(remaining / 3600000);
-      const m = Math.floor((remaining % 3600000) / 60000);
-      const sec = Math.floor((remaining % 60000) / 1000);
-      const timer = "الخصم متاح لمدة " + String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(sec).padStart(2,"0");
-      couponCountdowns.forEach(el => el.textContent = timer);
     }
     function applyCoupon(input) {
       const code = input.value.trim().toUpperCase();
       if (code !== COUPON_CODE) {
-        setCouponMessages("الكوبون غير صحيح. تأكد من كتابة الكود.", "error");
+        showCouponMessage("الكود غير صحيح. اكتب VALUE93 كما هو.", "error");
         return;
       }
-      if (couponExpiresAt <= Date.now()) couponExpiresAt = Date.now() + COUPON_DURATION_MS;
-      localStorage.setItem(COUPON_STORAGE_KEY, String(couponExpiresAt));
-      renderPrices(true);
-      setCouponMessages("تم تفعيل الكوبون! ظهرت لك أسعار الخصم.", "success");
-      updateCouponTimer();
-      if (couponInterval) clearInterval(couponInterval);
-      couponInterval = setInterval(updateCouponTimer, 1000);
+      if (couponExpiresAt <= Date.now()) {
+        couponExpiresAt = Date.now() + COUPON_DURATION_MS;
+        localStorage.setItem(COUPON_STORAGE_KEY, String(couponExpiresAt));
+      }
+      showCouponMessage("تم تفعيل العرض! السعر الظاهر فوق هو السعر النهائي لطلبك.", "success");
     }
-    couponButtons.forEach((button, i) => button.addEventListener("click", () => applyCoupon(couponInputs[i])));
-    couponInputs.forEach(input => input.addEventListener("keydown", event => { if (event.key === "Enter") { event.preventDefault(); applyCoupon(input); } }));
+    couponButtons.forEach((button, index) => button.addEventListener("click", () => applyCoupon(couponInputs[index])));
+    couponInputs.forEach(input => input.addEventListener("keydown", event => {
+      if (event.key === "Enter") { event.preventDefault(); applyCoupon(input); }
+    }));
     if (couponExpiresAt > Date.now()) {
-      renderPrices(true);
-      setCouponMessages("الكوبون مفعّل بالفعل على هذا المتصفح.", "success");
-      updateCouponTimer();
-      couponInterval = setInterval(updateCouponTimer, 1000);
+      showCouponMessage("العرض مفعّل بالفعل على هذا المتصفح.", "success");
     } else {
-      renderPrices(false);
-    }
-
-    document.querySelectorAll(".choose-plan").forEach(link => {
-        const annual = link.dataset.plan.indexOf("سنة واحدة") === 0;
-        link.dataset.plan = active ? (annual ? "سنة واحدة - 49 جنيه" : "ثلاث سنوات - 79 جنيه") : (annual ? "سنة واحدة - 700 جنيه" : "ثلاث سنوات - 1200 جنيه");
-        link.textContent = active ? "اطلب الباقة بالسعر المخفّض" : "اطلب الباقة";
-      });
-      document.getElementById("plan").innerHTML = active
-        ? '<option value="">اختار الباقة</option><option value="سنة واحدة - 49 جنيه">سنة واحدة — 49 جنيه</option><option value="ثلاث سنوات - 79 جنيه">ثلاث سنوات — 79 جنيه</option>'
-        : '<option value="">اختار الباقة</option><option value="سنة واحدة - 700 جنيه">سنة واحدة — 700 جنيه</option><option value="ثلاث سنوات - 1200 جنيه">ثلاث سنوات — 1200 جنيه</option>';
-    }
-
-    function updateCouponTimer() {
-      const remaining = couponExpiresAt - Date.now();
-      if (remaining <= 0) {
-        couponExpiresAt = 0;
-        localStorage.removeItem(COUPON_STORAGE_KEY);
-        couponBox.classList.remove("coupon-active");
-        couponMessage.textContent = "انتهت مدة العرض لهذا المتصفح. يمكنك إدخال الكوبون مرة أخرى لتفعيله من جديد.";
-        couponMessage.className = "coupon-message error";
-        couponTimer.textContent = "";
-        renderPrices(false);
-        if (couponInterval) clearInterval(couponInterval);
-        return;
-      }
-      const hours = Math.floor(remaining / 3600000);
-      const minutes = Math.floor((remaining % 3600000) / 60000);
-      const seconds = Math.floor((remaining % 60000) / 1000);
-      couponTimer.textContent = "العرض متاح لك لمدة: " + String(hours).padStart(2,"0") + ":" + String(minutes).padStart(2,"0") + ":" + String(seconds).padStart(2,"0");
-    }
-
-    function activateCoupon() {
-      const code = couponInput.value.trim().toUpperCase();
-      if (code !== COUPON_CODE) {
-        couponMessage.textContent = "الكوبون غير صحيح. راجع الكود وحاول مرة تانية.";
-        couponMessage.className = "coupon-message error";
-        return;
-      }
-      if (couponExpiresAt <= Date.now()) couponExpiresAt = Date.now() + COUPON_DURATION_MS;
-      localStorage.setItem(COUPON_STORAGE_KEY, String(couponExpiresAt));
-      couponBox.classList.add("coupon-active");
-      couponMessage.textContent = "تم تفعيل الكوبون بنجاح! أسعار العرض اتفعّلت لمدة 6 ساعات.";
-      couponMessage.className = "coupon-message success";
-      renderPrices(true);
-      updateCouponTimer();
-      if (couponInterval) clearInterval(couponInterval);
-      couponInterval = setInterval(updateCouponTimer, 1000);
-    }
-
-    applyCouponButton.addEventListener("click", activateCoupon);
-    couponInput.addEventListener("keydown", event => { if (event.key === "Enter") activateCoupon(); });
-    if (couponExpiresAt > Date.now()) {
-      couponBox.classList.add("coupon-active");
-      couponMessage.textContent = "الكوبون مفعّل بالفعل على هذا المتصفح.";
-      couponMessage.className = "coupon-message success";
-      renderPrices(true);
-      updateCouponTimer();
-      couponInterval = setInterval(updateCouponTimer, 1000);
-    } else {
-      renderPrices(false);
+      localStorage.removeItem(COUPON_STORAGE_KEY);
+      couponExpiresAt = 0;
     }
 
     document.querySelectorAll(".choose-plan").forEach(link => {
       link.addEventListener("click", () => {
-        document.getElementById("plan").value = link.dataset.plan;
+        const isAnnual = link.dataset.plan.indexOf("سنة واحدة") === 0;
+        document.getElementById("plan").value = isAnnual ? "سنة واحدة - 49 جنيه" : "ثلاث سنوات - 79 جنيه";
       });
     });
 
     const form = document.getElementById("orderForm");
     const statusBox = document.getElementById("formStatus");
-    const submitBtn = document.getElementById("submitBtn");
-
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", event => {
       event.preventDefault();
       statusBox.textContent = "";
       statusBox.className = "";
-
       const email = form.elements.email.value.trim();
       const customerWhatsapp = form.elements.whatsapp.value.trim();
       const plan = form.elements.plan.value;
       const couponIsActive = couponExpiresAt > Date.now();
-      const validPlans = couponIsActive ? ["سنة واحدة - 49 جنيه","ثلاث سنوات - 79 جنيه"] : ["سنة واحدة - 700 جنيه","ثلاث سنوات - 1200 جنيه"];
-      if (!email || !customerWhatsapp || !plan || !validPlans.includes(plan)) {
-        statusBox.textContent = "من فضلك كمّل البيانات المطلوبة.";
+      const validPlans = ["سنة واحدة - 49 جنيه", "ثلاث سنوات - 79 جنيه"];
+      if (!email || !customerWhatsapp || !validPlans.includes(plan)) {
+        statusBox.textContent = "من فضلك كمّل البيانات واختار الباقة.";
         statusBox.className = "error";
         return;
       }
-
+      if (!couponIsActive) {
+        statusBox.textContent = "فعّل كود VALUE93 من داخل بطاقة الباقة أولاً للحصول على السعر المخفّض.";
+        statusBox.className = "error";
+        document.getElementById("plans").scrollIntoView({behavior:"smooth"});
+        return;
+      }
       const message = [
         "طلب اشتراك Canva Pro - Value Digital",
         "إيميل حساب Canva: " + email,
         "رقم واتساب العميل: " + customerWhatsapp,
-        "الباقة: " + plan,
-        "كود الخصم: " + (couponIsActive ? COUPON_CODE : "بدون كوبون"),
-        "الوقت المتبقي من العرض: " + (couponIsActive ? Math.max(0, Math.ceil((couponExpiresAt-Date.now())/60000)) + " دقيقة" : "لا يوجد")
+        "الباقة والسعر: " + plan,
+        "كود العرض: " + COUPON_CODE
       ].join("\n");
-
       const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
       statusBox.textContent = "واتساب هيفتح برسالة جاهزة. اضغط إرسال لتأكيد طلبك.";
       statusBox.className = "success";
