@@ -300,7 +300,7 @@
       const entered = document.getElementById("couponCode").value.trim().toUpperCase();
       // تحقق من الكود أولاً في كل مرة؛ لا تسمح بتجاوز التحقق حتى لو كان الخصم مفعلاً.
       if (entered !== COUPON_CODE) {
-        showCouponMessage("كود الخصم غير صحيح. استخدم الكود VALUE34 فقط.", "error");
+        showCouponMessage("كود الخصم غير صحيح، حاول تاني.", "error");
         return;
       }
       if (couponActive) { showCouponSuccess(); return; }
