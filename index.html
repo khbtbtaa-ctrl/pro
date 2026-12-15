@@ -45,20 +45,19 @@
     @media(max-width:650px){.hero{padding:65px 0 45px}.plans{grid-template-columns:1fr}.monthly-layout{grid-template-columns:1fr}.monthly-controls{min-width:0}.details{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.order{padding:22px}.nav small{display:none}}
 
     .coupon-section{padding:0 0 34px;max-width:760px;margin:0 auto}.coupon-box{background:linear-gradient(145deg,#1c2030,#151824);border:1px solid #8b72ff66;border-radius:18px;padding:20px;box-shadow:0 12px 35px #7056e51a}.coupon-heading{display:flex;align-items:center;gap:12px;margin-bottom:15px}.coupon-gift{width:42px;height:42px;border-radius:13px;background:#8b72ff24;border:1px solid #8b72ff66;color:#c8bcff;display:grid;place-items:center;font-size:22px;font-weight:800}.coupon-heading h2{font-size:18px;margin:0}.coupon-heading p{font-size:12px;color:var(--muted);margin:2px 0 0}.coupon-entry{display:grid;grid-template-columns:1fr auto;gap:10px}.coupon-entry .primary{border:0;cursor:pointer;font:inherit;font-weight:800;white-space:nowrap}.coupon-message{font-size:13px;margin-top:10px;min-height:0}.coupon-message.success{color:#72e2b6}.coupon-message.error{color:#ff8d9a}.coupon-timer{position:sticky;top:8px;z-index:20;width:max-content;max-width:calc(100% - 24px);margin:0 auto 20px;padding:9px 18px;border:1px solid #45d6a077;border-radius:12px;background:#13251f;color:#a8f4d4;box-shadow:0 8px 25px #0005;display:flex;align-items:center;gap:12px;font-size:13px}.coupon-timer[hidden]{display:none}.coupon-timer strong{font-size:17px;letter-spacing:1px;font-variant-numeric:tabular-nums}.price .coupon-old{font-size:15px;color:#85889b;text-decoration:line-through;margin-inline-end:7px;font-weight:600}.price .coupon-new{color:#72e2b6}.coupon-entry input{text-transform:uppercase}
-    .gift-modal{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(5,6,13,.78);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
-    .gift-modal.show{opacity:1;visibility:visible}
-    .gift-card{position:relative;width:min(420px,100%);overflow:hidden;text-align:center;padding:34px 25px 27px;border:1px solid #9a83ff88;border-radius:24px;background:radial-gradient(circle at 50% 0%,#57449b55,transparent 48%),linear-gradient(145deg,#202337,#141722);box-shadow:0 25px 90px #0009;transform:translateY(16px) scale(.96);transition:transform .3s}
-    .gift-modal.show .gift-card{transform:translateY(0) scale(1)}
-    .gift-art{position:relative;width:112px;height:105px;margin:0 auto 18px;display:grid;place-items:center;font-size:65px;filter:drop-shadow(0 10px 18px #9b78ff55);animation:giftPop .75s cubic-bezier(.2,.8,.2,1) both}
-    .gift-art:before,.gift-art:after{content:"";position:absolute;width:13px;height:21px;border:2px solid #c6b6ff;border-radius:50% 50% 0 50%;top:0;left:35px;transform:rotate(-35deg);opacity:.8}
-    .gift-art:after{left:auto;right:35px;transform:rotate(35deg) scaleX(-1)}
-    .gift-card h3{font-size:23px;margin:0 0 7px;color:#fff}.gift-card p{font-size:14px;color:#b9bbca;margin:0 0 22px}.gift-card .primary{width:100%;border:0;cursor:pointer;font:inherit;font-weight:800}
-    .gift-balloon{position:absolute;bottom:-55px;width:27px;height:35px;border-radius:50% 50% 45% 45%;opacity:0;animation:balloonRise 2.6s ease-in infinite}
-    .gift-balloon:after{content:"";position:absolute;left:13px;top:34px;width:1px;height:30px;background:#b9a9ff88}
-    .gift-balloon.one{left:12%;background:#8b72ff;animation-delay:.1s}.gift-balloon.two{right:14%;background:#45d6a0;animation-delay:.65s}.gift-balloon.three{left:28%;background:#d8a7ff;animation-delay:1.1s}
-    @keyframes giftPop{0%{transform:scale(.45) rotate(-12deg);opacity:0}70%{transform:scale(1.12) rotate(4deg)}100%{transform:scale(1);opacity:1}}
-    @keyframes balloonRise{0%{transform:translateY(0) rotate(-8deg);opacity:0}15%{opacity:.9}100%{transform:translateY(-280px) rotate(12deg);opacity:0}}
-    @media(prefers-reduced-motion:reduce){.gift-art,.gift-balloon{animation:none}}
+    .gift-modal{position:fixed;top:24px;right:22px;z-index:1000;width:min(390px,calc(100% - 28px));pointer-events:none;opacity:0;visibility:hidden;transform:translateX(115%);transition:transform .55s cubic-bezier(.2,.85,.25,1),opacity .3s,visibility .3s}
+    .gift-modal.show{opacity:1;visibility:visible;transform:translateX(0)}
+    .gift-card{position:relative;overflow:hidden;display:grid;grid-template-columns:58px 1fr 28px;align-items:center;gap:13px;padding:17px 15px;border:1px solid #8b72ff88;border-right:4px solid #9b83ff;border-radius:17px;background:linear-gradient(125deg,#25233b,#171a29 70%);box-shadow:0 16px 48px #0009;pointer-events:auto}
+    .gift-art{width:54px;height:54px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#8b72ff33,#45d6a01a);font-size:34px;filter:drop-shadow(0 5px 10px #9b78ff55);animation:giftPop .65s cubic-bezier(.2,.8,.2,1) both}
+    .gift-copy h3{font-size:15px;line-height:1.5;margin:0 0 3px;color:#fff}.gift-copy p{font-size:12px;line-height:1.6;color:#c0c1cf;margin:0}
+    .gift-close{width:28px;height:28px;border:0;border-radius:8px;background:#ffffff12;color:#d9d6ed;font-size:19px;cursor:pointer;align-self:start}
+    .gift-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+    .gift-confetti i{position:absolute;top:-12px;width:7px;height:13px;border-radius:2px;opacity:0;animation:paperFall 1.9s ease-out forwards}
+    .gift-confetti i:nth-child(1){right:12%;background:#9d86ff;animation-delay:.05s}.gift-confetti i:nth-child(2){right:25%;background:#55d8ac;animation-delay:.18s;transform:rotate(40deg)}.gift-confetti i:nth-child(3){right:39%;background:#f2c66d;animation-delay:.1s}.gift-confetti i:nth-child(4){right:54%;background:#e7a5d7;animation-delay:.25s}.gift-confetti i:nth-child(5){right:68%;background:#9d86ff;animation-delay:.12s}.gift-confetti i:nth-child(6){right:82%;background:#55d8ac;animation-delay:.3s}
+    @keyframes giftPop{0%{transform:scale(.55) rotate(-15deg);opacity:0}75%{transform:scale(1.12) rotate(5deg)}100%{transform:scale(1);opacity:1}}
+    @keyframes paperFall{0%{transform:translateY(-10px) rotate(0);opacity:0}15%{opacity:1}100%{transform:translateY(115px) rotate(260deg);opacity:0}}
+    @media(max-width:480px){.gift-modal{top:12px;right:10px;width:calc(100% - 20px)}.gift-card{grid-template-columns:48px 1fr 25px;padding:13px 11px;gap:10px}.gift-art{width:46px;height:46px;font-size:29px}.gift-copy h3{font-size:14px}}
+    @media(prefers-reduced-motion:reduce){.gift-art,.gift-confetti i{animation:none}}
 @media(max-width:480px){.coupon-entry{grid-template-columns:1fr}.coupon-entry .primary{width:100%}.coupon-timer{font-size:11px;gap:8px;padding:8px 12px}.coupon-timer strong{font-size:15px}}
 
   </style>
@@ -88,13 +87,12 @@
         </div>
       </section>
       <div id="couponTimer" class="coupon-timer" hidden><span>🎉 الخصم مفعل وينتهي خلال</span><strong id="couponCountdown">05:59:59</strong></div>
-      <div class="gift-modal" id="giftModal" role="dialog" aria-modal="true" aria-labelledby="giftTitle">
+      <div class="gift-modal" id="giftModal" role="status" aria-live="polite">
         <div class="gift-card">
-          <span class="gift-balloon one"></span><span class="gift-balloon two"></span><span class="gift-balloon three"></span>
+          <div class="gift-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="gift-art" aria-hidden="true">🎁</div>
-          <h3 id="giftTitle">تم تفعيل كود الخصم بنجاح!</h3>
-          <p>مبروك! عرضك الخاص اتفعل لمدة 6 ساعات. اختار باقتك واستمتع بالعرض.</p>
-          <button type="button" class="primary" id="closeGiftModal">تمام، شكرًا</button>
+          <div class="gift-copy"><h3 id="giftTitle">تم تفعيل كود الخصم بنجاح!</h3><p>عرضك الخاص اتفعل لمدة 6 ساعات. استمتع بالسعر المميز.</p></div>
+          <button type="button" class="gift-close" id="closeGiftModal" aria-label="إغلاق">×</button>
         </div>
       </div>
 
@@ -212,16 +210,22 @@
       });
     }
 
+    let giftToastTimeout = null;
     function showCouponSuccess() {
       document.getElementById("couponMessage").textContent = "";
       document.getElementById("couponMessage").className = "coupon-message";
-      document.getElementById("giftModal").classList.add("show");
+      const toast = document.getElementById("giftModal");
+      toast.classList.remove("show");
+      void toast.offsetWidth;
+      toast.classList.add("show");
+      clearTimeout(giftToastTimeout);
+      giftToastTimeout = setTimeout(() => toast.classList.remove("show"), 6500);
     }
-    function closeGiftModal() { document.getElementById("giftModal").classList.remove("show"); }
+    function closeGiftModal() {
+      document.getElementById("giftModal").classList.remove("show");
+      clearTimeout(giftToastTimeout);
+    }
     document.getElementById("closeGiftModal").addEventListener("click", closeGiftModal);
-    document.getElementById("giftModal").addEventListener("click", event => {
-      if (event.target.id === "giftModal") closeGiftModal();
-    });
 
     function showCouponMessage(message, type) {
       const box = document.getElementById("couponMessage");
