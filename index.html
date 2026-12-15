@@ -90,9 +90,9 @@
       <div id="couponTimer" class="coupon-timer" hidden><span>🎉 الخصم مفعل وينتهي خلال</span><strong id="couponCountdown">05:59:59</strong></div>
       <div class="gift-modal" id="giftModal" role="status" aria-live="polite">
         <div class="gift-card">
-          <div class="gift-confetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <div class="gift-confetti" id="giftConfetti" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
           <div class="gift-art" aria-hidden="true">🎁</div>
-          <div class="gift-copy"><h3 id="giftTitle">تم تفعيل كود الخصم بنجاح!</h3><p>عرضك الخاص اتفعل لمدة 6 ساعات. استمتع بالسعر المميز.</p></div>
+          <div class="gift-copy"><h3 id="giftTitle">تم تفعيل كود الخصم بنجاح!</h3><p id="giftDetails">اتخصم من سعر الباقة، والعرض متاح لمدة 6 ساعات.</p></div>
           <button type="button" class="gift-close" id="closeGiftModal" aria-label="إغلاق">×</button>
         </div>
       </div>
@@ -117,13 +117,13 @@
         <div class="plans">
           <article class="plan long-plan">
             <h3>باقة السنة</h3><div class="duration">اشتراك لمدة 12 شهر</div>
-            <div class="price" data-original-price="49"><span class="old-price" id="annualOldPrice" hidden></span><span class="price-number" id="annualPrice">49</span> <small>جنيه</small> <span class="discount-label" id="annualDiscount" hidden></span></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
+            <div class="price" data-original-price="49"><span class="old-price">120 جنيه</span><span class="old-price coupon-old" id="annualOldPrice" hidden></span><span class="price-number" id="annualPrice">49</span> <small>جنيه</small> <span class="discount-label" id="annualDiscount" hidden></span></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
             <ul><li>Canva Pro لمدة سنة</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="سنة واحدة - 49 جنيه" data-original-plan="سنة واحدة - 49 جنيه">اطلب الباقة</a>
           </article>
           <article class="plan long-plan featured">
             <div class="plan-tag">قيمة أفضل</div><h3>باقة 3 سنوات</h3><div class="duration">اشتراك لمدة 36 شهر</div>
-            <div class="price" data-original-price="79"><span class="old-price" id="threeYearOldPrice" hidden></span><span class="price-number" id="threeYearPrice">79</span> <small>جنيه</small> <span class="discount-label" id="threeYearDiscount" hidden></span></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
+            <div class="price" data-original-price="79"><span class="old-price">360 جنيه</span><span class="old-price coupon-old" id="threeYearOldPrice" hidden></span><span class="price-number" id="threeYearPrice">79</span> <small>جنيه</small> <span class="discount-label" id="threeYearDiscount" hidden></span></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
             <ul><li>Canva Pro لمدة 3 سنوات</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
             <a class="primary choose-plan" href="#order" data-plan="ثلاث سنوات - 79 جنيه" data-original-plan="ثلاث سنوات - 79 جنيه">اطلب الباقة</a>
           </article>
@@ -204,7 +204,7 @@
         const oldPrice = document.getElementById(item.oldId);
         const badge = document.getElementById(item.badgeId);
         oldPrice.textContent = item.original + " جنيه";
-        badge.textContent = "خصم " + Math.round((item.original - item.discounted) / item.original * 100) + "%";
+        badge.textContent = "خصم إضافي " + Math.round((item.original - item.discounted) / item.original * 100) + "%";
         oldPrice.hidden = !active;
         badge.hidden = !active;
       });
@@ -250,6 +250,10 @@
     function showCouponSuccess() {
       document.getElementById("couponMessage").textContent = "";
       document.getElementById("couponMessage").className = "coupon-message";
+      document.getElementById("giftDetails").innerHTML =
+        'باقة السنة: <strong>خصم إضافي 31%</strong> (من 49 إلى 34 جنيه).<br>' +
+        'باقة 3 سنوات: <strong>خصم إضافي 30%</strong> (من 79 إلى 55 جنيه).<br>' +
+        'الأسعار الخاصة دي متاحة لمدة <strong>6 ساعات</strong>.';
       const modal = document.getElementById("giftModal");
       launchConfetti();
       modal.classList.remove("show");
