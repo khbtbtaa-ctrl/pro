@@ -298,13 +298,14 @@
 
     function activateCoupon() {
       const entered = document.getElementById("couponCode").value.trim().toUpperCase();
+      // تحقق من الكود أولاً في كل مرة؛ لا تسمح بتجاوز التحقق حتى لو كان الخصم مفعلاً.
+      if (entered !== COUPON_CODE) {
+        showCouponMessage("كود الخصم غير صحيح. استخدم الكود VALUE34 فقط.", "error");
+        return;
+      }
       if (couponActive) { showCouponSuccess(); return; }
       if (localStorage.getItem(COUPON_USED_KEY) === "1") {
         showCouponMessage("الكود اتستخدم قبل كده على المتصفح ده، ومتاح استخدامه مرة واحدة فقط.", "error");
-        return;
-      }
-      if (entered !== COUPON_CODE) {
-        showCouponMessage("كود الخصم غير صحيح. راجع الكود وحاول تاني.", "error");
         return;
       }
       localStorage.setItem(COUPON_STORAGE_KEY, String(Date.now()));
