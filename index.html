@@ -305,7 +305,7 @@
       }
       if (couponActive) { showCouponSuccess(); return; }
       if (localStorage.getItem(COUPON_USED_KEY) === "1") {
-        showCouponMessage("الكود اتستخدم قبل كده على المتصفح ده، ومتاح استخدامه مرة واحدة فقط.", "error");
+        showCouponMessage("تم استخدام هذا الكود بالفعل وانتهت المدة، ولا يمكن استخدامه مرة أخرى.", "error");
         return;
       }
       localStorage.setItem(COUPON_STORAGE_KEY, String(Date.now()));
