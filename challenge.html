@@ -56,6 +56,8 @@ footer{text-align:center;color:#85889b;font-size:12px;padding:20px}
 </div>
 <a class="again" href="challenge.html">إعادة التحدي</a>
 </div>
+<div class="locked-screen" id="expired"><div class="trophy">⏳</div><h2>انتهت صلاحية العرض</h2><p>مدة العرض الخاص انتهت. تقدر ترجع للصفحة الرئيسية وتشوف الباقات المتاحة.</p><a class="order-link" href="index.html">العودة للموقع</a></div>
+<div class="locked-screen" id="failed"><div class="trophy">🔒</div><h2>انتهت محاولة التحدي</h2><p>إجابتك لم تكن صحيحة، والمحاولة دي لا يمكن إعادتها من نفس المتصفح.</p><a class="order-link" href="index.html">العودة للموقع</a></div>
 </section>
 </main>
 <footer>© <span id="year"></span> Value Digital. جميع الحقوق محفوظة.</footer>
@@ -109,6 +111,7 @@ function choose(index){
   score++;$("feedback").textContent="إجابة صحيحة! "+q.explain;$("feedback").className="feedback good";
   $("nextBtn").textContent=current===2?"اعرض جائزتي":"السؤال التالي";
  }else{
+  localStorage.setItem(LOCK_KEY,"failed");
   $("feedback").textContent="إجابة غير صحيحة. انتهت محاولة التحدي."; $("feedback").className="feedback bad";
   $("nextBtn").textContent="إنهاء التحدي";
  }
