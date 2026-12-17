@@ -68,45 +68,41 @@ const questions=[
 let current=0,score=0,locked=false;
 const $=id=>document.getElementById(id);
 function render(){
-const q=questions[current];locked=false;
-$("stepText").textContent="السؤال "+(current+1)+" من 3";
-$("scoreText").textContent="جاوب صح عشان تكمل";
-$("progressBar").style.width=(current/3*100)+"%";
-$("qLabel").textContent=q.label;$("question").textContent=q.question;
-$("feedback").textContent="اختار إجابة واحدة.";$("feedback").className="feedback";
-$("nextBtn").style.display="none";$("nextBtn").textContent=current===2?"اعرض النتيجة":"السؤال التالي";
-$("answers").innerHTML="";
-q.answers.forEach((answer,index)=>{
-const btn=document.createElement("button");btn.type="button";btn.className="answer";btn.textContent=answer;
-btn.addEventListener("click",()=>choose(index));$("answers").appendChild(btn);
-});
+ const q=questions[current];locked=false;
+ $("stepText").textContent="السؤال "+(current+1)+" من 3";
+ $("scoreText").textContent="جاوب صح عشان تكمل";
+ $("progressBar").style.width=(current/3*100)+"%";
+ $("qLabel").textContent=q.label;$("question").textContent=q.question;
+ $("feedback").textContent="اختار إجابة واحدة.";$("feedback").className="feedback";
+ $("nextBtn").style.display="none";$("nextBtn").textContent="السؤال التالي";
+ $("answers").innerHTML="";
+ q.answers.forEach((answer,index)=>{
+  const btn=document.createElement("button");btn.type="button";btn.className="answer";btn.textContent=answer;
+  btn.addEventListener("click",()=>choose(index));$("answers").appendChild(btn);
+ });
 }
 function choose(index){
-if(locked)return;locked=true;
-const q=questions[current],buttons=[...$("answers").querySelectorAll("button")];
-buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.borderColor="#45d6a0";if(i===index&&i!==q.correct)b.style.borderColor="#ff8f9c";});
-if(index===q.correct){score++;$("feedback").textContent="إجابة صحيحة! "+q.explain;$("feedback").className="feedback good";}
-else{$("feedback").textContent="الإجابة مش صحيحة. "+q.explain;$("feedback").className="feedback bad";}
-$("scoreText").textContent="تم تسجيل إجابتك";
-$("nextBtn").style.display="block";
+ if(locked)return;locked=true;
+ const q=questions[current],buttons=[...$("answers").querySelectorAll("button")];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.borderColor="#45d6a0";if(i===index&&i!==q.correct)b.style.borderColor="#ff8f9c";});
+ if(index===q.correct){score++;$("feedback").textContent="إجابة صحيحة! "+q.explain;$("feedback").className="feedback good";}
+ else{$("feedback").textContent="الإجابة مش صحيحة. "+q.explain;$("feedback").className="feedback bad";}
+ $("scoreText").textContent="تم تسجيل إجابتك";
+ $("nextBtn").style.display="block";
+ $("nextBtn").textContent=current===2?(score===3?"اعرض جائزتي":"حاول مرة تانية"):"السؤال التالي";
 }
 $("nextBtn").addEventListener("click",()=>{
-if(current<2){current++;render();}else{
-$("progressBar").style.width="100%";
-$("quizContent").style.display="none";
-if(score===3){$("result").style.display="block";}
-else{
-$("quizContent").style.display="block";
-$("question").textContent="نتيجتك "+score+" من 3. لازم تجاوب على الأسئلة الثلاثة صح عشان تفتح السعر الخاص.";
-$("qLabel").textContent="انتهى التحدي";$("answers").innerHTML="";
-$("feedback").textContent="راجع الأسئلة وحاول مرة تانية.";
-$("feedback").className="feedback bad";
-$("nextBtn").textContent="إعادة المحاولة";$("nextBtn").onclick=()=>{current=0;score=0;$("nextBtn").onclick=null;render();$("nextBtn").addEventListener("click",advance);}; 
-}
-}
+ if(!locked)return;
+ if(current<2){current++;render();return;}
+ if(score===3){
+  $("progressBar").style.width="100%";
+  $("quizContent").style.display="none";
+  $("result").style.display="block";
+ }else{
+  current=0;score=0;render();
+  $("feedback").textContent="ابدأ من جديد، محتاج تجاوب على الأسئلة الثلاثة صح.";
+ }
 });
-function advance(){if(current<2){current++;render();}else{finish();}}
-function finish(){ $("progressBar").style.width="100%";$("quizContent").style.display="none";if(score===3){$("result").style.display="block";}else{$("quizContent").style.display="block";$("question").textContent="نتيجتك "+score+" من 3. لازم تجاوب على الأسئلة الثلاثة صح عشان تفتح السعر الخاص.";$("qLabel").textContent="انتهى التحدي";$("answers").innerHTML="";$("feedback").textContent="راجع الأسئلة وحاول مرة تانية.";$("feedback").className="feedback bad";$("nextBtn").textContent="إعادة المحاولة";$("nextBtn").onclick=()=>{current=0;score=0;$("nextBtn").onclick=null;$("nextBtn").addEventListener("click",advance);render();};}}
 $("year").textContent=new Date().getFullYear();
 render();
 </script>
