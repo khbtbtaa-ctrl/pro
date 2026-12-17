@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10111b">
+<title>تحدي Value Digital | اكسب سعر اشتراكك</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0e16;--panel:#171a27;--panel2:#20243a;--text:#f5f5fa;--muted:#a7a9b8;--purple:#8b72ff;--purple2:#6d55e8;--green:#45d6a0;--line:rgba(255,255,255,.1)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 80% 0%,#7453ff2e,transparent 38%),var(--bg);color:var(--text);font-family:Cairo,sans-serif;line-height:1.8}
+a{color:inherit;text-decoration:none}.wrap{width:min(760px,calc(100% - 32px));margin:auto}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center}.brand{font-weight:800;font-size:19px}.brand span{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#9c85ff,#6549df);margin-left:9px}
+main{padding:48px 0 70px}.intro{text-align:center;margin-bottom:28px}.eyebrow{display:inline-block;padding:5px 13px;border:1px solid #8b72ff77;border-radius:30px;color:#d6ceff;background:#8b72ff18;font-size:12px;font-weight:700}
+h1{font-size:clamp(28px,6vw,43px);line-height:1.35;margin:14px 0 8px}.intro p{color:var(--muted);margin:0;font-size:15px}
+.price-strip{display:flex;justify-content:center;gap:13px;flex-wrap:wrap;margin-top:17px}.price-strip span{background:#171a27;border:1px solid var(--line);padding:7px 13px;border-radius:10px;font-size:13px}.price-strip b{color:#7ce4bb}
+.quiz{background:linear-gradient(155deg,#1b1e2d,#131620);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:0 20px 65px #0004}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;color:var(--muted);font-size:13px}.progress{height:7px;background:#ffffff12;border-radius:20px;overflow:hidden;margin-bottom:25px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b72ff,#45d6a0);transition:width .25s}
+.q-label{color:#b9aaff;font-size:13px;font-weight:700}.question{font-size:22px;font-weight:800;margin:7px 0 19px;line-height:1.6}
+.answers{display:grid;gap:10px}.answer{width:100%;text-align:right;border:1px solid #ffffff18;background:#ffffff06;color:var(--text);border-radius:13px;padding:12px 15px;font:600 15px Cairo;cursor:pointer;transition:.18s}.answer:hover{border-color:#8b72ff99;background:#8b72ff14}.answer:disabled{cursor:default;opacity:.7}
+.feedback{min-height:27px;margin-top:13px;font-size:13px;color:var(--muted)}.feedback.good{color:#73e5b6}.feedback.bad{color:#ff9ba5}
+.next{display:none;width:100%;border:0;border-radius:12px;background:var(--purple);color:white;padding:13px;font:800 15px Cairo;cursor:pointer;margin-top:13px}.next:hover{background:var(--purple2)}
+.result{display:none;text-align:center}.trophy{font-size:48px}.result h2{font-size:27px;margin:4px 0}.result p{color:var(--muted);margin:0 0 20px}.offers{display:grid;grid-template-columns:1fr 1fr;gap:13px;text-align:right}.offer{background:#111722;border:1px solid #45d6a066;border-radius:16px;padding:17px}.offer h3{font-size:16px;margin:0}.old{color:#8e91a1;text-decoration:line-through;font-size:12px}.new{font-size:30px;font-weight:800;color:#7ce4bb;line-height:1.5}.offer small{color:var(--muted)}.order-link{display:block;text-align:center;background:linear-gradient(110deg,#20a987,#16836f);border-radius:10px;padding:10px 8px;margin-top:12px;font-weight:800;font-size:13px}.again{display:inline-block;margin-top:18px;color:#c7bbff;text-decoration:underline;font-size:13px}
+footer{text-align:center;color:#85889b;font-size:12px;padding:20px}
+@media(max-width:540px){main{padding-top:34px}.quiz{padding:19px}.offers{grid-template-columns:1fr}.question{font-size:19px}.new{font-size:27px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><a class="brand" href="index.html"><span>V</span>Value Digital</a></div></header>
+<main class="wrap">
+<section class="intro">
+<div class="eyebrow">تحدي Value Digital 🧠</div>
+<h1>جاوب على 3 أسئلة<br>واكسب اشتراكك بنص السعر!</h1>
+<p>ركز في الأسئلة، ولو جاوبت على التلاتة صح هتفتحلك أسعار التحدي الخاصة.</p>
+<div class="price-strip"><span>السنة: <b>25 جنيه بدل 49</b></span><span>3 سنوات: <b>40 جنيه بدل 79</b></span></div>
+</section>
+<section class="quiz" id="quiz">
+<div id="quizContent">
+<div class="topline"><span id="stepText">السؤال 1 من 3</span><span id="scoreText">جاهز للتحدي؟</span></div>
+<div class="progress"><span id="progressBar"></span></div>
+<div class="q-label" id="qLabel">السؤال الأول</div>
+<div class="question" id="question">ما الرقم التالي في المتتالية؟ 3 - 6 - 12 - 24 - ؟</div>
+<div class="answers" id="answers"></div>
+<div class="feedback" id="feedback" aria-live="polite">اختار إجابة واحدة.</div>
+<button class="next" id="nextBtn" type="button">السؤال التالي</button>
+</div>
+<div class="result" id="result">
+<div class="trophy">🏆</div>
+<h2>مبروك! كسبت التحدي</h2>
+<p>إجاباتك كلها صحيحة. اختار مدة الاشتراك بالسعر الخاص.</p>
+<div class="offers">
+<article class="offer"><h3>اشتراك سنة</h3><div><span class="old">49 جنيه</span></div><div class="new">25 <small>جنيه</small></div><a class="order-link" href="index.html?challengePlan=annual#order">اطلب السنة بـ25 جنيه</a></article>
+<article class="offer"><h3>اشتراك 3 سنوات</h3><div><span class="old">79 جنيه</span></div><div class="new">40 <small>جنيه</small></div><a class="order-link" href="index.html?challengePlan=three-year#order">اطلب 3 سنوات بـ40 جنيه</a></article>
+</div>
+<a class="again" href="challenge.html">إعادة التحدي</a>
+</div>
+</section>
+</main>
+<footer>© <span id="year"></span> Value Digital. جميع الحقوق محفوظة.</footer>
+<script>
+const questions=[
+{label:"السؤال الأول",question:"ما الرقم التالي في المتتالية؟ 3 - 6 - 12 - 24 - ؟",answers:["36","48","42","30"],correct:1,explain:"كل رقم بيتضاعف، إذن 24 × 2 = 48."},
+{label:"السؤال الثاني",question:"شيء كلما أخذت منه كبر، ما هو؟",answers:["البحر","الحفرة","العمر","الظل"],correct:1,explain:"كلما أخذت من الحفرة ترابًا، كبرت."},
+{label:"السؤال الثالث",question:"لو معاك 5 تفاحات وأخذت منهم 2، يبقى معاك كام تفاحة؟",answers:["3","2","5","7"],correct:1,explain:"أنت أخذت تفاحتين، إذن اللي معاك هما 2."}
+];
+let current=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function render(){
+const q=questions[current];locked=false;
+$("stepText").textContent="السؤال "+(current+1)+" من 3";
+$("scoreText").textContent="جاوب صح عشان تكمل";
+$("progressBar").style.width=(current/3*100)+"%";
+$("qLabel").textContent=q.label;$("question").textContent=q.question;
+$("feedback").textContent="اختار إجابة واحدة.";$("feedback").className="feedback";
+$("nextBtn").style.display="none";$("nextBtn").textContent=current===2?"اعرض النتيجة":"السؤال التالي";
+$("answers").innerHTML="";
+q.answers.forEach((answer,index)=>{
+const btn=document.createElement("button");btn.type="button";btn.className="answer";btn.textContent=answer;
+btn.addEventListener("click",()=>choose(index));$("answers").appendChild(btn);
+});
+}
+function choose(index){
+if(locked)return;locked=true;
+const q=questions[current],buttons=[...$("answers").querySelectorAll("button")];
+buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.borderColor="#45d6a0";if(i===index&&i!==q.correct)b.style.borderColor="#ff8f9c";});
+if(index===q.correct){score++;$("feedback").textContent="إجابة صحيحة! "+q.explain;$("feedback").className="feedback good";}
+else{$("feedback").textContent="الإجابة مش صحيحة. "+q.explain;$("feedback").className="feedback bad";}
+$("scoreText").textContent="تم تسجيل إجابتك";
+$("nextBtn").style.display="block";
+}
+$("nextBtn").addEventListener("click",()=>{
+if(current<2){current++;render();}else{
+$("progressBar").style.width="100%";
+$("quizContent").style.display="none";
+if(score===3){$("result").style.display="block";}
+else{
+$("quizContent").style.display="block";
+$("question").textContent="نتيجتك "+score+" من 3. لازم تجاوب على الأسئلة الثلاثة صح عشان تفتح السعر الخاص.";
+$("qLabel").textContent="انتهى التحدي";$("answers").innerHTML="";
+$("feedback").textContent="راجع الأسئلة وحاول مرة تانية.";
+$("feedback").className="feedback bad";
+$("nextBtn").textContent="إعادة المحاولة";$("nextBtn").onclick=()=>{current=0;score=0;$("nextBtn").onclick=null;render();$("nextBtn").addEventListener("click",advance);}; 
+}
+}
+});
+function advance(){if(current<2){current++;render();}else{finish();}}
+function finish(){ $("progressBar").style.width="100%";$("quizContent").style.display="none";if(score===3){$("result").style.display="block";}else{$("quizContent").style.display="block";$("question").textContent="نتيجتك "+score+" من 3. لازم تجاوب على الأسئلة الثلاثة صح عشان تفتح السعر الخاص.";$("qLabel").textContent="انتهى التحدي";$("answers").innerHTML="";$("feedback").textContent="راجع الأسئلة وحاول مرة تانية.";$("feedback").className="feedback bad";$("nextBtn").textContent="إعادة المحاولة";$("nextBtn").onclick=()=>{current=0;score=0;$("nextBtn").onclick=null;$("nextBtn").addEventListener("click",advance);render();};}}
+$("year").textContent=new Date().getFullYear();
+render();
+</script>
+</body>
+</html>
