@@ -22,7 +22,7 @@ h1{font-size:clamp(28px,6vw,43px);line-height:1.35;margin:14px 0 8px}.intro p{co
 .answers{display:grid;gap:10px}.answer{width:100%;text-align:right;border:1px solid #ffffff18;background:#ffffff06;color:var(--text);border-radius:13px;padding:12px 15px;font:600 15px Cairo;cursor:pointer;transition:.18s}.answer:hover{border-color:#8b72ff99;background:#8b72ff14}.answer:disabled{cursor:default;opacity:.7}
 .feedback{min-height:27px;margin-top:13px;font-size:13px;color:var(--muted)}.feedback.good{color:#73e5b6}.feedback.bad{color:#ff9ba5}
 .next{display:none;width:100%;border:0;border-radius:12px;background:var(--purple);color:white;padding:13px;font:800 15px Cairo;cursor:pointer;margin-top:13px}.next:hover{background:var(--purple2)}
-.result{display:none;text-align:center}.trophy{font-size:48px}.result h2{font-size:27px;margin:4px 0}.result p{color:var(--muted);margin:0 0 20px}.offers{display:grid;grid-template-columns:1fr 1fr;gap:13px;text-align:right}.offer{background:#111722;border:1px solid #45d6a066;border-radius:16px;padding:17px}.offer h3{font-size:16px;margin:0}.old{color:#8e91a1;text-decoration:line-through;font-size:12px}.new{font-size:30px;font-weight:800;color:#7ce4bb;line-height:1.5}.offer small{color:var(--muted)}.order-link{display:block;text-align:center;background:linear-gradient(110deg,#20a987,#16836f);border-radius:10px;padding:10px 8px;margin-top:12px;font-weight:800;font-size:13px}.again{display:inline-block;margin-top:18px;color:#c7bbff;text-decoration:underline;font-size:13px}
+.result{display:none;text-align:center}.trophy{font-size:48px}.result h2{font-size:27px;margin:4px 0}.result p{color:var(--muted);margin:0 0 20px}.offers{display:grid;grid-template-columns:1fr 1fr;gap:13px;text-align:right}.offer{background:#111722;border:1px solid #45d6a066;border-radius:16px;padding:17px}.offer h3{font-size:16px;margin:0}.old{color:#8e91a1;text-decoration:line-through;font-size:12px}.new{font-size:30px;font-weight:800;color:#7ce4bb;line-height:1.5}.offer small{color:var(--muted)}.order-link{display:block;text-align:center;background:linear-gradient(110deg,#20a987,#16836f);border-radius:10px;padding:10px 8px;margin-top:12px;font-weight:800;font-size:13px}.again{display:inline-block;margin-top:18px;color:#c7bbff;text-decoration:underline;font-size:13px}.countdown{margin:14px auto 18px;padding:11px 14px;border:1px solid #45d6a066;background:#45d6a010;border-radius:12px;max-width:330px}.countdown strong{display:block;color:#7ce4bb;font-size:25px;direction:ltr}.locked-screen{display:none;text-align:center;padding:18px 4px}.locked-screen h2{font-size:24px;margin:8px 0}.locked-screen p{color:var(--muted)}.winner-note{margin:16px auto 0;padding:10px 13px;border:1px solid var(--line);border-radius:12px;color:var(--muted);font-size:12px;max-width:430px}
 footer{text-align:center;color:#85889b;font-size:12px;padding:20px}
 @media(max-width:540px){main{padding-top:34px}.quiz{padding:19px}.offers{grid-template-columns:1fr}.question{font-size:19px}.new{font-size:27px}}
 </style>
@@ -34,7 +34,7 @@ footer{text-align:center;color:#85889b;font-size:12px;padding:20px}
 <div class="eyebrow">تحدي Value Digital 🧠</div>
 <h1>جاوب على 3 أسئلة<br>واكسب اشتراكك بنص السعر!</h1>
 <p>ركز في الأسئلة، ولو جاوبت على التلاتة صح هتفتحلك أسعار التحدي الخاصة.</p>
-<div class="price-strip"><span>السنة: <b>25 جنيه بدل 49</b></span><span>3 سنوات: <b>40 جنيه بدل 79</b></span></div>
+<div class="price-strip"><span>السنة: <b>25 جنيه بدل 49</b></span><span>3 سنوات: <b>40 جنيه بدل 79</b></span></div><div class="winner-note">🏆 عدد الفائزين يظهر بعد تأكيد الطلبات الفعلية.</div>
 </section>
 <section class="quiz" id="quiz">
 <div id="quizContent">
@@ -49,7 +49,7 @@ footer{text-align:center;color:#85889b;font-size:12px;padding:20px}
 <div class="result" id="result">
 <div class="trophy">🏆</div>
 <h2>مبروك! كسبت التحدي</h2>
-<p>إجاباتك كلها صحيحة. اختار مدة الاشتراك بالسعر الخاص.</p>
+<p>إجاباتك كلها صحيحة. اختار مدة الاشتراك بالسعر الخاص قبل انتهاء الوقت.</p><div class="countdown">العرض متاح لمدة 30 دقيقة<strong id="timer">30:00</strong></div>
 <div class="offers">
 <article class="offer"><h3>اشتراك سنة</h3><div><span class="old">49 جنيه</span></div><div class="new">25 <small>جنيه</small></div><a class="order-link" href="index.html?challengePlan=annual#order">اطلب السنة بـ25 جنيه</a></article>
 <article class="offer"><h3>اشتراك 3 سنوات</h3><div><span class="old">79 جنيه</span></div><div class="new">40 <small>جنيه</small></div><a class="order-link" href="index.html?challengePlan=three-year#order">اطلب 3 سنوات بـ40 جنيه</a></article>
@@ -65,8 +65,10 @@ const questions=[
 {label:"السؤال الثاني",question:"شيء كلما أخذت منه كبر، ما هو؟",answers:["البحر","الحفرة","العمر","الظل"],correct:1,explain:"كلما أخذت من الحفرة ترابًا، كبرت."},
 {label:"السؤال الثالث",question:"لو معاك 5 تفاحات وأخذت منهم 2، يبقى معاك كام تفاحة؟",answers:["3","2","5","7"],correct:1,explain:"أنت أخذت تفاحتين، إذن اللي معاك هما 2."}
 ];
-let current=0,score=0,locked=false;
+const LOCK_KEY="vd_challenge_attempt_v1",WIN_KEY="vd_challenge_win_until_v1";
+let current=0,score=0,locked=false,timerInterval=null;
 const $=id=>document.getElementById(id);
+function showScreen(id){["quizContent","result","expired","failed"].forEach(x=>$(x).style.display=x===id?(x==="quizContent"?"block":"block"):"none");}
 function render(){
  const q=questions[current];locked=false;
  $("stepText").textContent="السؤال "+(current+1)+" من 3";
@@ -81,30 +83,50 @@ function render(){
   btn.addEventListener("click",()=>choose(index));$("answers").appendChild(btn);
  });
 }
+function startTimer(){
+ if(timerInterval)clearInterval(timerInterval);
+ const update=()=>{
+  const left=Number(localStorage.getItem(WIN_KEY)||0)-Date.now();
+  if(left<=0){clearInterval(timerInterval);localStorage.removeItem(WIN_KEY);showScreen("expired");return;}
+  const mins=Math.floor(left/60000),secs=Math.floor((left%60000)/1000);
+  $("timer").textContent=String(mins).padStart(2,"0")+":"+String(secs).padStart(2,"0");
+ };
+ update();timerInterval=setInterval(update,1000);
+}
+function win(){
+ localStorage.setItem(WIN_KEY,String(Date.now()+30*60*1000));
+ showScreen("result");startTimer();
+}
+function fail(){
+ localStorage.setItem(LOCK_KEY,"failed");
+ showScreen("failed");
+}
 function choose(index){
  if(locked)return;locked=true;
  const q=questions[current],buttons=[...$("answers").querySelectorAll("button")];
  buttons.forEach((b,i)=>{b.disabled=true;if(i===q.correct)b.style.borderColor="#45d6a0";if(i===index&&i!==q.correct)b.style.borderColor="#ff8f9c";});
- if(index===q.correct){score++;$("feedback").textContent="إجابة صحيحة! "+q.explain;$("feedback").className="feedback good";}
- else{$("feedback").textContent="الإجابة مش صحيحة. "+q.explain;$("feedback").className="feedback bad";}
+ if(index===q.correct){
+  score++;$("feedback").textContent="إجابة صحيحة! "+q.explain;$("feedback").className="feedback good";
+  $("nextBtn").textContent=current===2?"اعرض جائزتي":"السؤال التالي";
+ }else{
+  $("feedback").textContent="إجابة غير صحيحة. انتهت محاولة التحدي."; $("feedback").className="feedback bad";
+  $("nextBtn").textContent="إنهاء التحدي";
+ }
  $("scoreText").textContent="تم تسجيل إجابتك";
  $("nextBtn").style.display="block";
- $("nextBtn").textContent=current===2?(score===3?"اعرض جائزتي":"حاول مرة تانية"):"السؤال التالي";
 }
 $("nextBtn").addEventListener("click",()=>{
  if(!locked)return;
+ const lastAnswerCorrect=score===current+1;
+ if(!lastAnswerCorrect){fail();return;}
  if(current<2){current++;render();return;}
- if(score===3){
-  $("progressBar").style.width="100%";
-  $("quizContent").style.display="none";
-  $("result").style.display="block";
- }else{
-  current=0;score=0;render();
-  $("feedback").textContent="ابدأ من جديد، محتاج تجاوب على الأسئلة الثلاثة صح.";
- }
+ $("progressBar").style.width="100%";win();
 });
 $("year").textContent=new Date().getFullYear();
-render();
+const existingWin=Number(localStorage.getItem(WIN_KEY)||0);
+if(existingWin>Date.now()){showScreen("result");startTimer();}
+else if(localStorage.getItem(LOCK_KEY)==="failed"){showScreen("failed");}
+else{if(existingWin) localStorage.removeItem(WIN_KEY);render();}
 </script>
 </body>
 </html>
