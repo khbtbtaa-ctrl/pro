@@ -21,7 +21,6 @@
     h1{font-size:clamp(34px,5vw,58px);line-height:1.25;margin:22px 0 15px;font-weight:800;letter-spacing:-1.5px}.hero h1 span{background:linear-gradient(90deg,#c7baff,#8b72ff);-webkit-background-clip:text;background-clip:text;color:transparent}
     .hero p{color:var(--muted);font-size:17px;max-width:650px;margin:0 auto 28px}.primary{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--purple);color:white;padding:13px 25px;border-radius:12px;font-weight:700;transition:.2s;box-shadow:0 10px 30px #795ee633}.primary:hover{background:var(--purple2);transform:translateY(-2px)}
     .trust{display:flex;justify-content:center;gap:25px;flex-wrap:wrap;color:#c1c2ce;font-size:13px;margin-top:26px}.trust span:before{content:"✓";color:var(--green);font-weight:800;margin-left:7px}
-    .challenge-home-btn{margin-top:24px;background:linear-gradient(110deg,#8b72ff,#6d55e8);padding:14px 24px;border-radius:14px}.challenge-home-btn:hover{box-shadow:0 12px 32px #8b72ff55}
     section{padding:45px 0}.section-head{text-align:center;margin-bottom:28px}.section-head h2{font-size:29px;margin:0 0 5px}.section-head p{margin:0;color:var(--muted);font-size:14px}
     .benefits{padding:8px 0 38px}.benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:960px;margin:0 auto}.benefit{display:flex;align-items:center;gap:11px;padding:15px 16px;background:linear-gradient(145deg,#191d2a,#141722);border:1px solid var(--line);border-radius:14px;color:#e9eaf2;font-size:14px;font-weight:600}.benefit-check{flex:0 0 23px;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;background:#45d6a01c;color:#65e6b4;font-size:14px;font-weight:900;border:1px solid #45d6a055}.benefits .section-head{margin-bottom:20px}.benefits .section-head h2 span{color:#a997ff}@media(max-width:650px){.benefits-grid{grid-template-columns:1fr 1fr;gap:9px}.benefit{padding:12px 10px;font-size:12px;gap:8px}.benefit-check{flex-basis:21px;width:21px;height:21px}}@media(max-width:390px){.benefits-grid{grid-template-columns:1fr}}\n    .plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;max-width:900px;margin:24px auto 0}.monthly-plan{max-width:900px;margin:0 auto 22px;background:linear-gradient(110deg,#202039,#171a29 58%,#171d2b);border:1px solid #8b72ff77;box-shadow:0 16px 48px #7056e51c}.monthly-layout{display:grid;grid-template-columns:1fr auto;align-items:center;gap:22px}.monthly-controls{min-width:190px;text-align:center}.long-plan{background:linear-gradient(145deg,#12302f,#14232b 58%,#111a25);border-color:#38c9ad88;box-shadow:0 16px 42px #24b99b16}.long-plan.featured{background:linear-gradient(145deg,#17463d,#17302f 55%,#17232b);border-color:#61e2bd;box-shadow:0 18px 48px #2ac9a52b}.long-plan .plan-tag{background:#38c9ad20;color:#9bf0d5;border-color:#38c9ad77}.long-plan .discount-label{color:#b8ffe7;background:#35c99b24;border-color:#48dcb477}.long-plan .primary{background:linear-gradient(110deg,#20a987,#16836f);box-shadow:0 9px 24px #20a98735}.long-plan .primary:hover{background:linear-gradient(110deg,#29bd9a,#19977f)}
     .plan{position:relative;background:linear-gradient(160deg,#1a1c2a,#131520);border:1px solid var(--line);border-radius:20px;padding:28px;overflow:hidden}
@@ -79,7 +78,6 @@
         <h1>خلّي أفكارك تظهر<br><span>بأفضل شكل</span></h1>
         <p>اشتراك <strong>Canva Pro</strong> يفتحلك أدوات التصميم الاحترافية، القوالب المميزة، ومميزات الذكاء الاصطناعي. اختار مدة اشتراكك من Value Digital وابعت طلبك بسهولة.</p><div class="canva-note">✦ Canva Pro — أدواتك الإبداعية في مكان واحد</div>
         <div class="trust"><span>تفعيل ومتابعة</span><span>دفع بعد التفعيل</span><span>ضمان وفق الشروط</span><span>دعم فني</span></div>
-        <a class="primary challenge-home-btn" href="challenge.html">🧠 جاوب وخد اشتراكك بنص السعر</a>
       </section>
 
       <section class="coupon-section" id="coupon">
@@ -165,8 +163,6 @@
                   <option value="">اختار الباقة</option>
                   <option value="سنة واحدة - 49 جنيه">سنة واحدة — 49 جنيه</option>
                   <option value="ثلاث سنوات - 79 جنيه">ثلاث سنوات — 79 جنيه</option>
-                  <option data-challenge="true" value="سنة واحدة - 25 جنيه (تحدي Value Digital)">سنة واحدة — 25 جنيه (عرض التحدي)</option>
-                  <option data-challenge="true" value="ثلاث سنوات - 40 جنيه (تحدي Value Digital)">ثلاث سنوات — 40 جنيه (عرض التحدي)</option>
                 </select>
               </div>
             </div>
@@ -222,7 +218,6 @@
       });
       const planSelect = document.getElementById("plan");
       [...planSelect.options].forEach(option => {
-        if (option.dataset.challenge === "true") return;
         if (option.value.startsWith("سنة واحدة")) option.value = active ? "سنة واحدة - 34 جنيه (كود VALUE34)" : "سنة واحدة - 49 جنيه";
         if (option.value.startsWith("ثلاث سنوات")) option.value = active ? "ثلاث سنوات - 55 جنيه (كود VALUE34)" : "ثلاث سنوات - 79 جنيه";
         if (option.textContent.startsWith("سنة واحدة")) option.textContent = active ? "سنة واحدة — 34 جنيه" : "سنة واحدة — 49 جنيه";
@@ -347,14 +342,6 @@
         document.getElementById("plan").value = link.dataset.plan;
       });
     });
-
-    // اختيار الباقة الفائزة تلقائيًا عند العودة من صفحة التحدي.
-    const challengePlan = new URLSearchParams(window.location.search).get("challengePlan");
-    if (challengePlan === "annual") {
-      document.getElementById("plan").value = "سنة واحدة - 25 جنيه (تحدي Value Digital)";
-    } else if (challengePlan === "three-year") {
-      document.getElementById("plan").value = "ثلاث سنوات - 40 جنيه (تحدي Value Digital)";
-    }
 
     const form = document.getElementById("orderForm");
     const statusBox = document.getElementById("formStatus");
