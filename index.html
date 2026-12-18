@@ -188,7 +188,7 @@
     const VD_REF_KEY = "vd_partner_ref";
     const vdParams = new URLSearchParams(window.location.search);
     const vdIncomingRef = (vdParams.get("ref") || "").trim().toUpperCase();
-    if (/^VD\\d{5}$/.test(vdIncomingRef)) {
+    if (/^VD\d{5}$/.test(vdIncomingRef)) {
       localStorage.setItem(VD_REF_KEY, JSON.stringify({
         code: vdIncomingRef,
         expires: Date.now() + 30 * 24 * 60 * 60 * 1000
