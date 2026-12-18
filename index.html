@@ -413,7 +413,7 @@
         "إيميل حساب Canva: " + email,
         "رقم واتساب العميل: " + customerWhatsapp,
         "الباقة: " + plan,
-        ...(vdReferral ? ["كود الشريك: " + vdReferral.code] : [])
+        ...(vdReferral ? [vdReferral.code] : [])
       ].join("\n");
 
       const whatsappUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
