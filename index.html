@@ -244,8 +244,8 @@
 
       // اعرض السعر الأساسي مشطوبًا ونسبة الخصم الفعلية فقط عند تفعيل الكوبون.
       const discountDetails = [
-        { oldId: "annualOldPrice", badgeId: "annualDiscount", original: 65, discounted: 34 },
-        { oldId: "threeYearOldPrice", badgeId: "threeYearDiscount", original: 105, discounted: 55 }
+        { oldId: "annualOldPrice", badgeId: "annualDiscount", original: 65, discounted: 49 },
+        { oldId: "threeYearOldPrice", badgeId: "threeYearDiscount", original: 105, discounted: 79 }
       ];
       discountDetails.forEach(item => {
         const oldPrice = document.getElementById(item.oldId);
@@ -258,15 +258,15 @@
       document.querySelectorAll(".choose-plan").forEach(link => {
         const original = link.dataset.originalPlan;
         if (active) {
-          link.dataset.plan = original.startsWith("سنة") ? "سنة واحدة - 34 جنيه (كود VALUE34)" : "ثلاث سنوات - 55 جنيه (كود VALUE34)";
+          link.dataset.plan = original.startsWith("سنة") ? "سنة واحدة - 49 جنيه (كود VALUE34)" : "ثلاث سنوات - 79 جنيه (كود VALUE34)";
         } else {
           link.dataset.plan = original;
         }
       });
       const planSelect = document.getElementById("plan");
       [...planSelect.options].forEach(option => {
-        if (option.value.startsWith("سنة واحدة")) option.value = active ? "سنة واحدة - 34 جنيه (كود VALUE34)" : "سنة واحدة - 65 جنيه";
-        if (option.value.startsWith("ثلاث سنوات")) option.value = active ? "ثلاث سنوات - 55 جنيه (كود VALUE34)" : "ثلاث سنوات - 105 جنيه";
+        if (option.value.startsWith("سنة واحدة")) option.value = active ? "سنة واحدة - 49 جنيه (كود VALUE34)" : "سنة واحدة - 65 جنيه";
+        if (option.value.startsWith("ثلاث سنوات")) option.value = active ? "ثلاث سنوات - 79 جنيه (كود VALUE34)" : "ثلاث سنوات - 105 جنيه";
         if (option.textContent.startsWith("سنة واحدة")) option.textContent = active ? "سنة واحدة — 34 جنيه" : "سنة واحدة — 65 جنيه";
         if (option.textContent.startsWith("ثلاث سنوات")) option.textContent = active ? "ثلاث سنوات — 55 جنيه" : "ثلاث سنوات — 105 جنيه";
       });
@@ -298,8 +298,8 @@
       document.getElementById("couponMessage").textContent = "";
       document.getElementById("couponMessage").className = "coupon-message";
       document.getElementById("giftDetails").innerHTML =
-        'باقة السنة: <strong>خصم إضافي 31%</strong> (من 65 إلى 34 جنيه).<br>' +
-        'باقة 3 سنوات: <strong>خصم إضافي 30%</strong> (من 105 إلى 55 جنيه).<br>' +
+        'باقة السنة: <strong>خصم إضافي 31%</strong> (من 65 إلى 49 جنيه).<br>' +
+        'باقة 3 سنوات: <strong>خصم إضافي 30%</strong> (من 105 إلى 79 جنيه).<br>' +
         'الأسعار الخاصة دي متاحة لمدة <strong>6 ساعات</strong>.';
       const modal = document.getElementById("giftModal");
       launchConfetti();
