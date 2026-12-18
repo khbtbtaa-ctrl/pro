@@ -117,15 +117,15 @@
         <div class="plans">
           <article class="plan long-plan">
             <h3>باقة السنة</h3><div class="duration">اشتراك لمدة 12 شهر</div>
-            <div class="price" data-original-price="49"><span class="old-price">120 جنيه</span><span class="old-price coupon-old" id="annualOldPrice" hidden></span><span class="price-number" id="annualPrice">49</span> <small>جنيه</small> <span class="discount-label" id="annualDiscount" hidden></span></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
+            <div class="price" data-original-price="65"><span class="old-price">120 جنيه</span><span class="old-price coupon-old" id="annualOldPrice" hidden></span><span class="price-number" id="annualPrice">65</span> <small>جنيه</small> <span class="discount-label" id="annualDiscount" hidden></span></div><div class="plan-note">مناسبة للاستخدام اليومي وصناعة المحتوى.</div>
             <ul><li>Canva Pro لمدة سنة</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
-            <a class="primary choose-plan" href="#order" data-plan="سنة واحدة - 49 جنيه" data-original-plan="سنة واحدة - 49 جنيه">اطلب الباقة</a>
+            <a class="primary choose-plan" href="#order" data-plan="سنة واحدة - 65 جنيه" data-original-plan="سنة واحدة - 65 جنيه">اطلب الباقة</a>
           </article>
           <article class="plan long-plan featured">
             <div class="plan-tag">قيمة أفضل</div><h3>باقة 3 سنوات</h3><div class="duration">اشتراك لمدة 36 شهر</div>
-            <div class="price" data-original-price="79"><span class="old-price">360 جنيه</span><span class="old-price coupon-old" id="threeYearOldPrice" hidden></span><span class="price-number" id="threeYearPrice">79</span> <small>جنيه</small> <span class="discount-label" id="threeYearDiscount" hidden></span></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
+            <div class="price" data-original-price="105"><span class="old-price">360 جنيه</span><span class="old-price coupon-old" id="threeYearOldPrice" hidden></span><span class="price-number" id="threeYearPrice">105</span> <small>جنيه</small> <span class="discount-label" id="threeYearDiscount" hidden></span></div><div class="plan-note">اختيار عملي للي عايز مدة أطول.</div>
             <ul><li>Canva Pro لمدة 3 سنوات</li><li>مساعدة أثناء التفعيل</li><li>متابعة ودعم فني</li></ul>
-            <a class="primary choose-plan" href="#order" data-plan="ثلاث سنوات - 79 جنيه" data-original-plan="ثلاث سنوات - 79 جنيه">اطلب الباقة</a>
+            <a class="primary choose-plan" href="#order" data-plan="ثلاث سنوات - 105 جنيه" data-original-plan="ثلاث سنوات - 105 جنيه">اطلب الباقة</a>
           </article>
         </div>
       </section>
@@ -161,8 +161,8 @@
               <div class="field full"><label for="plan">الباقة المطلوبة</label>
                 <select id="plan" name="plan" required>
                   <option value="">اختار الباقة</option>
-                  <option value="سنة واحدة - 49 جنيه">سنة واحدة — 49 جنيه</option>
-                  <option value="ثلاث سنوات - 79 جنيه">ثلاث سنوات — 79 جنيه</option>
+                  <option value="سنة واحدة - 65 جنيه">سنة واحدة — 65 جنيه</option>
+                  <option value="ثلاث سنوات - 105 جنيه">ثلاث سنوات — 105 جنيه</option>
                 </select>
               </div>
             </div>
@@ -239,13 +239,13 @@
     let couponInterval = null;
 
     function setCouponPrices(active) {
-      document.getElementById("annualPrice").textContent = active ? "34" : "49";
-      document.getElementById("threeYearPrice").textContent = active ? "55" : "79";
+      document.getElementById("annualPrice").textContent = active ? "34" : "65";
+      document.getElementById("threeYearPrice").textContent = active ? "55" : "105";
 
       // اعرض السعر الأساسي مشطوبًا ونسبة الخصم الفعلية فقط عند تفعيل الكوبون.
       const discountDetails = [
-        { oldId: "annualOldPrice", badgeId: "annualDiscount", original: 49, discounted: 34 },
-        { oldId: "threeYearOldPrice", badgeId: "threeYearDiscount", original: 79, discounted: 55 }
+        { oldId: "annualOldPrice", badgeId: "annualDiscount", original: 65, discounted: 34 },
+        { oldId: "threeYearOldPrice", badgeId: "threeYearDiscount", original: 105, discounted: 55 }
       ];
       discountDetails.forEach(item => {
         const oldPrice = document.getElementById(item.oldId);
@@ -265,10 +265,10 @@
       });
       const planSelect = document.getElementById("plan");
       [...planSelect.options].forEach(option => {
-        if (option.value.startsWith("سنة واحدة")) option.value = active ? "سنة واحدة - 34 جنيه (كود VALUE34)" : "سنة واحدة - 49 جنيه";
-        if (option.value.startsWith("ثلاث سنوات")) option.value = active ? "ثلاث سنوات - 55 جنيه (كود VALUE34)" : "ثلاث سنوات - 79 جنيه";
-        if (option.textContent.startsWith("سنة واحدة")) option.textContent = active ? "سنة واحدة — 34 جنيه" : "سنة واحدة — 49 جنيه";
-        if (option.textContent.startsWith("ثلاث سنوات")) option.textContent = active ? "ثلاث سنوات — 55 جنيه" : "ثلاث سنوات — 79 جنيه";
+        if (option.value.startsWith("سنة واحدة")) option.value = active ? "سنة واحدة - 34 جنيه (كود VALUE34)" : "سنة واحدة - 65 جنيه";
+        if (option.value.startsWith("ثلاث سنوات")) option.value = active ? "ثلاث سنوات - 55 جنيه (كود VALUE34)" : "ثلاث سنوات - 105 جنيه";
+        if (option.textContent.startsWith("سنة واحدة")) option.textContent = active ? "سنة واحدة — 34 جنيه" : "سنة واحدة — 65 جنيه";
+        if (option.textContent.startsWith("ثلاث سنوات")) option.textContent = active ? "ثلاث سنوات — 55 جنيه" : "ثلاث سنوات — 105 جنيه";
       });
     }
 
@@ -298,8 +298,8 @@
       document.getElementById("couponMessage").textContent = "";
       document.getElementById("couponMessage").className = "coupon-message";
       document.getElementById("giftDetails").innerHTML =
-        'باقة السنة: <strong>خصم إضافي 31%</strong> (من 49 إلى 34 جنيه).<br>' +
-        'باقة 3 سنوات: <strong>خصم إضافي 30%</strong> (من 79 إلى 55 جنيه).<br>' +
+        'باقة السنة: <strong>خصم إضافي 31%</strong> (من 65 إلى 34 جنيه).<br>' +
+        'باقة 3 سنوات: <strong>خصم إضافي 30%</strong> (من 105 إلى 55 جنيه).<br>' +
         'الأسعار الخاصة دي متاحة لمدة <strong>6 ساعات</strong>.';
       const modal = document.getElementById("giftModal");
       launchConfetti();
