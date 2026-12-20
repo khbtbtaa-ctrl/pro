@@ -62,22 +62,24 @@
 @media(max-width:480px){.coupon-entry{grid-template-columns:1fr}.coupon-entry .primary{width:100%}.coupon-timer{font-size:11px;gap:8px;padding:8px 12px}.coupon-timer strong{font-size:15px}}
 
   
-/* Value Digital lucky wheel — refreshed */
+/* Value Digital lucky wheel — matched to the site's purple identity */
 .luck-section{padding:14px 0 38px;max-width:820px;margin:0 auto}
-.luck-card{background:linear-gradient(145deg,#111c2b,#17283a);border:1px solid #54758b;border-radius:24px;padding:28px 22px;text-align:center;box-shadow:0 18px 48px #07121f55}
-.luck-card .section-head{color:#f4f7fb!important;font-size:30px!important}
-.luck-card p{color:#c5d2df;font-size:16px;line-height:1.8;margin:8px auto 18px}
-.wheel-shell{position:relative;width:min(390px,84vw);aspect-ratio:1;margin:16px auto 22px;filter:drop-shadow(0 12px 20px #06111f88);isolation:isolate}
-.wheel-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;contain:paint;border:8px solid #dce8ef;background:#13283a;z-index:1}
-.wheel-pointer{position:absolute;z-index:3;top:-11px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:19px solid transparent;border-right:19px solid transparent;border-top:34px solid #f5c76a;filter:drop-shadow(0 3px 3px #0008)}
-#luckWheel{display:block;width:100%;height:100%;border-radius:50%;border:0;background:#13283a;transform:rotate(0deg);transition:transform 7.2s cubic-bezier(.12,.78,.12,1);will-change:transform;backface-visibility:hidden}
-.wheel-hub{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:76px;height:76px;border-radius:50%;background:linear-gradient(145deg,#f6d98d,#d99a42);border:6px solid #f5f8fa;color:#182b3b;display:grid;place-items:center;font-size:20px;font-weight:1000;box-shadow:0 4px 16px #06111f88}
-.luck-spin{border:0;border-radius:14px;background:linear-gradient(110deg,#f6d98d,#d99a42);color:#15283a;padding:15px 38px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 8px 22px #06111f66}
+.luck-card{position:relative;isolation:isolate;background:linear-gradient(155deg,#1b1b2b 0%,#151722 58%,#191a29 100%);border:1px solid #8b72ff55;border-radius:24px;padding:30px 22px;text-align:center;box-shadow:0 18px 48px #08081266,inset 0 1px 0 #ffffff0a;overflow:hidden}
+.luck-card:before{content:"";position:absolute;z-index:-1;width:330px;height:220px;top:-150px;left:50%;transform:translateX(-50%);background:#8b72ff2b;filter:blur(75px);border-radius:50%}
+.luck-card .section-head{color:#f5f5fa!important;font-size:30px!important;letter-spacing:.2px}
+.luck-card p{color:#b9b8ca;font-size:16px;line-height:1.8;margin:8px auto 18px}
+.wheel-shell{position:relative;width:min(390px,84vw);aspect-ratio:1;margin:20px auto 24px;filter:drop-shadow(0 15px 26px #05050c99);isolation:isolate}
+.wheel-disc{position:absolute;inset:0;border-radius:50%;overflow:hidden;contain:paint;border:7px solid #29243f;background:#171526;box-shadow:0 0 0 1px #a997ff66,0 0 0 7px #8b72ff12,inset 0 0 22px #080711;z-index:1}
+.wheel-pointer{position:absolute;z-index:3;top:-9px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:17px solid transparent;border-right:17px solid transparent;border-top:30px solid #b9aaff;filter:drop-shadow(0 3px 5px #000b)}
+#luckWheel{display:block;width:100%;height:100%;border-radius:50%;border:0;background:#171526;transform:rotate(0deg);transition:transform 7.2s cubic-bezier(.12,.78,.12,1);will-change:transform;backface-visibility:hidden}
+.wheel-hub{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:82px;height:82px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#30294e,#171526 72%);border:5px solid #a997ff;color:#e7e0ff;display:grid;place-items:center;font-size:20px;font-weight:1000;letter-spacing:1px;box-shadow:0 0 0 4px #171526,0 0 24px #8b72ff66,inset 0 1px 8px #ffffff18}
+.luck-spin{border:1px solid #b7a8ff66;border-radius:14px;background:linear-gradient(115deg,#9b86ff,#6d55e8);color:#fff;padding:14px 40px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 9px 26px #795ee644,inset 0 1px 0 #ffffff40;transition:transform .2s,filter .2s}
+.luck-spin:hover:not(:disabled){transform:translateY(-2px);filter:brightness(1.08)}
 .luck-spin:disabled{opacity:.62;cursor:not-allowed}
-.luck-result{margin:16px auto 0;min-height:32px;font-size:18px;font-weight:900;color:#f6d98d}
-.luck-timer{font-size:15px;color:#c5d2df;margin-top:7px}
-.luck-terms{font-size:13px!important;margin-top:14px!important;color:#aebfce!important}
-@media(max-width:480px){.luck-card{padding:22px 12px}.wheel-shell{width:min(350px,88vw)}.luck-card .section-head{font-size:27px!important}.luck-card p{font-size:15px}#luckWheel{border-width:6px}}
+.luck-result{margin:16px auto 0;min-height:32px;font-size:18px;font-weight:900;color:#c7baff}
+.luck-timer{font-size:15px;color:#b9b8ca;margin-top:7px}
+.luck-terms{font-size:13px!important;margin-top:14px!important;color:#9292a8!important}
+@media(max-width:480px){.luck-card{padding:24px 12px}.wheel-shell{width:min(350px,88vw)}.luck-card .section-head{font-size:27px!important}.luck-card p{font-size:15px}#luckWheel{border-width:0}}
 
 </style>
 </head>
@@ -467,12 +469,12 @@
   const storageKey='vd_lucky_wheel_result_v1';
   // Equal visual sectors; actual winning odds are still controlled by weight below.
   const prizes=[
-    {label:'خصم 5 جنيه',lines:['خصم 5','جنيه'],amount:5,weight:35,color:'#287f91',text:'#ffffff'},
-    {label:'خصم 10 جنيه',lines:['خصم 10','جنيه'],amount:10,weight:25,color:'#e6b65f',text:'#172b3d'},
-    {label:'خصم 15 جنيه',lines:['خصم 15','جنيه'],amount:15,weight:15,color:'#6556a5',text:'#ffffff'},
-    {label:'خصم 20 جنيه',lines:['خصم 20','جنيه'],amount:20,weight:10,color:'#d87968',text:'#ffffff'},
-    {label:'Canva Pro مجاني 4 شهور',lines:['Canva Pro','مجاني','4 شهور'],amount:0,weight:9,color:'#dce8ef',text:'#172b3d'},
-    {label:'حظ أوفر',lines:['حظ أوفر'],amount:0,weight:6,color:'#31536b',text:'#ffffff'}
+    {label:'خصم 5 جنيه',lines:['خصم 5','جنيه'],amount:5,weight:35,color:'#51438f',text:'#ffffff'},
+    {label:'خصم 10 جنيه',lines:['خصم 10','جنيه'],amount:10,weight:25,color:'#8874e8',text:'#172b3d'},
+    {label:'خصم 15 جنيه',lines:['خصم 15','جنيه'],amount:15,weight:15,color:'#392f70',text:'#ffffff'},
+    {label:'خصم 20 جنيه',lines:['خصم 20','جنيه'],amount:20,weight:10,color:'#a18fff',text:'#ffffff'},
+    {label:'Canva Pro مجاني 4 شهور',lines:['Canva Pro','مجاني','4 شهور'],amount:0,weight:9,color:'#6553b8',text:'#172b3d'},
+    {label:'حظ أوفر',lines:['حظ أوفر'],amount:0,weight:6,color:'#292342',text:'#ffffff'}
   ];
   const total=prizes.reduce((sum,p)=>sum+p.weight,0),slice=2*Math.PI/prizes.length;
   let spinning=false,timer=null,currentRotation=0;
@@ -481,14 +483,14 @@
     prizes.forEach((p,i)=>{
       const start=-Math.PI/2+i*slice,end=start+slice,mid=start+slice/2;
       ctx.beginPath();ctx.moveTo(320,320);ctx.arc(320,320,306,start,end);ctx.closePath();
-      ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle='#f4f7fb';ctx.lineWidth=5;ctx.stroke();
+      ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle='rgba(231,224,255,.72)';ctx.lineWidth=3;ctx.stroke();
       ctx.save();ctx.translate(320,320);ctx.rotate(mid+Math.PI/2);
       ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle=p.text;
       const fontSize=p.lines.length===3?23:27;ctx.font='900 '+fontSize+'px Tahoma, Arial';
       p.lines.forEach((line,lineIndex)=>ctx.fillText(line,0,-205+(lineIndex-(p.lines.length-1)/2)*29,190));
       ctx.restore();
     });
-    ctx.beginPath();ctx.arc(320,320,91,0,Math.PI*2);ctx.fillStyle='#f4f7fb';ctx.fill();
+    ctx.beginPath();ctx.arc(320,320,91,0,Math.PI*2);ctx.fillStyle='#171526';ctx.fill();ctx.lineWidth=5;ctx.strokeStyle='#a997ff';ctx.stroke();
   }
   function getState(){try{return JSON.parse(localStorage.getItem(storageKey)||'null')}catch(e){return null}}
   function setState(state){localStorage.setItem(storageKey,JSON.stringify(state))}
