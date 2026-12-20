@@ -467,6 +467,13 @@
   const ctx=canvas.getContext('2d'),button=document.getElementById('spinLuck');
   const resultBox=document.getElementById('luckResult'),timerBox=document.getElementById('luckTimer');
   const storageKey='vd_lucky_wheel_result_v1';
+  // One-time test reset: open the page with ?resetWheel=1 to clear this browser's wheel attempt.
+  const resetUrl=new URL(window.location.href);
+  if(resetUrl.searchParams.get('resetWheel')==='1'){
+    localStorage.removeItem(storageKey);
+    resetUrl.searchParams.delete('resetWheel');
+    window.history.replaceState({},'',resetUrl.pathname+resetUrl.search+resetUrl.hash);
+  }
   // Equal visual sectors; actual winning odds are still controlled by weight below.
   const prizes=[
     {label:'خصم 5 جنيه',lines:['خصم 5','جنيه'],amount:5,weight:35,color:'#51438f',text:'#ffffff'},
