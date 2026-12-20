@@ -424,7 +424,18 @@
 
     document.querySelectorAll(".choose-plan").forEach(link => {
       link.addEventListener("click", () => {
-        document.getElementById("plan").value = link.dataset.plan;
+        const planSelect = document.getElementById("plan");
+        const selectedPlan = link.dataset.plan;
+        let matchingOption = [...planSelect.options].find(option => option.value === selectedPlan);
+        // Prices may change after a coupon or wheel reward, so add the exact current plan when needed.
+        if (!matchingOption) {
+          matchingOption = document.createElement("option");
+          matchingOption.value = selectedPlan;
+          matchingOption.textContent = selectedPlan.replace(/\\s*\\([^)]*\\)/g, "");
+          planSelect.appendChild(matchingOption);
+        }
+        planSelect.value = selectedPlan;
+        planSelect.dispatchEvent(new Event("change", { bubbles: true }));
       });
     });
 
