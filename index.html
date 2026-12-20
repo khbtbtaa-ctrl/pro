@@ -239,8 +239,8 @@
     let couponInterval = null;
 
     function setCouponPrices(active) {
-      document.getElementById("annualPrice").textContent = active ? "34" : "65";
-      document.getElementById("threeYearPrice").textContent = active ? "55" : "105";
+      document.getElementById("annualPrice").textContent = active ? "49" : "65";
+      document.getElementById("threeYearPrice").textContent = active ? "79" : "105";
 
       // اعرض السعر الأساسي مشطوبًا ونسبة الخصم الفعلية فقط عند تفعيل الكوبون.
       const discountDetails = [
@@ -267,8 +267,8 @@
       [...planSelect.options].forEach(option => {
         if (option.value.startsWith("سنة واحدة")) option.value = active ? "سنة واحدة - 49 جنيه (كود VALUE34)" : "سنة واحدة - 65 جنيه";
         if (option.value.startsWith("ثلاث سنوات")) option.value = active ? "ثلاث سنوات - 79 جنيه (كود VALUE34)" : "ثلاث سنوات - 105 جنيه";
-        if (option.textContent.startsWith("سنة واحدة")) option.textContent = active ? "سنة واحدة — 34 جنيه" : "سنة واحدة — 65 جنيه";
-        if (option.textContent.startsWith("ثلاث سنوات")) option.textContent = active ? "ثلاث سنوات — 55 جنيه" : "ثلاث سنوات — 105 جنيه";
+        if (option.textContent.startsWith("سنة واحدة")) option.textContent = active ? "سنة واحدة — 49 جنيه" : "سنة واحدة — 65 جنيه";
+        if (option.textContent.startsWith("ثلاث سنوات")) option.textContent = active ? "ثلاث سنوات — 79 جنيه" : "ثلاث سنوات — 105 جنيه";
       });
     }
 
