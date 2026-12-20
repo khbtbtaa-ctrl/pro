@@ -536,6 +536,11 @@
         if(o.value.startsWith('سنة واحدة')){o.value='سنة واحدة - '+a+' جنيه (جائزة العجلة)';o.textContent='سنة واحدة — '+a+' جنيه';}
         if(o.value.startsWith('ثلاث سنوات')){o.value='ثلاث سنوات - '+t+' جنيه (جائزة العجلة)';o.textContent='ثلاث سنوات — '+t+' جنيه';}
       });
+      document.querySelectorAll(".choose-plan").forEach(link=>{
+        link.dataset.plan=link.dataset.originalPlan.startsWith("سنة")
+          ? 'سنة واحدة - '+a+' جنيه (جائزة العجلة)'
+          : 'ثلاث سنوات - '+t+' جنيه (جائزة العجلة)';
+      });
     }else if(state.prize==='Canva Pro مجاني 4 شهور'){
       let option=planSelect.querySelector('option[data-wheel-free="1"]');
       if(!option){option=document.createElement('option');option.dataset.wheelFree='1';option.value='Canva Pro مجاني 4 شهور (جائزة عجلة الحظ)';option.textContent='Canva Pro مجاني 4 شهور';planSelect.appendChild(option);}
@@ -545,6 +550,7 @@
   function restorePrices(){
     document.getElementById('annualPrice').textContent='65';
     document.getElementById('threeYearPrice').textContent='105';
+    document.querySelectorAll(".choose-plan").forEach(link=>{link.dataset.plan=link.dataset.originalPlan;});
     document.getElementById('annualOldPrice').hidden=true;
     document.getElementById('threeYearOldPrice').hidden=true;
     document.getElementById('annualDiscount').hidden=true;
