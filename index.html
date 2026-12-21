@@ -527,8 +527,16 @@
   }
   function getState(){try{return JSON.parse(localStorage.getItem(storageKey)||'null')}catch(e){return null}}
   function setState(state){localStorage.setItem(storageKey,JSON.stringify(state))}
+  // Test-only preview: ?testFree=1 simulates winning the free four-month plan in this browser.
+  const testParams=new URLSearchParams(window.location.search);
+  if(testParams.get('testFree')==='1'){
+    setState({prize:'Canva Pro مجاني 4 شهور',amount:0,wonAt:Date.now(),expiresAt:null});
+    testParams.delete('testFree');
+    const cleanUrl=new URL(window.location.href);cleanUrl.search=testParams.toString();
+    window.history.replaceState({},'',cleanUrl.pathname+cleanUrl.search+cleanUrl.hash);
+  }
   function applyReward(state){
-    if(!state||!state.expiresAt||Date.now()>=state.expiresAt)return;
+    if(!state||(state.expiresAt&&Date.now()>=state.expiresAt))return;
     if(state.amount>0){
       const a=Math.max(0,65-state.amount),t=Math.max(0,105-state.amount);
       document.getElementById('annualPrice').textContent=a;
