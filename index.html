@@ -387,26 +387,33 @@
     }
 
 
-    // اختيار الباقة من الكارت يحدّث قائمة الباقة في نموذج الطلب مباشرة.
-    document.addEventListener("click", event => {
-      const link = event.target.closest(".choose-plan");
-      if (!link) return;
-      event.preventDefault();
-
+    // ربط كل زر باقة مباشرةً بنموذج الطلب، مع مزامنة الاختيار بعد أي تحديث للكوبون.
+    function selectPlanFromCard(link) {
       const planSelect = document.getElementById("plan");
-      const selectedPlan = link.dataset.plan;
-      let matchingOption = Array.from(planSelect.options).find(option => option.value === selectedPlan);
+      if (!planSelect || !link) return;
+      const selectedPlan = link.dataset.plan || link.getAttribute("data-original-plan") || "";
+      if (!selectedPlan) return;
 
-      if (!matchingOption) {
-        matchingOption = new Option(selectedPlan, selectedPlan);
-        planSelect.add(matchingOption);
+      let option = Array.from(planSelect.options).find(item => item.value === selectedPlan);
+      if (!option) {
+        option = new Option(selectedPlan, selectedPlan);
+        planSelect.add(option);
       }
 
-      planSelect.value = selectedPlan;
-      matchingOption.selected = true;
-      planSelect.dispatchEvent(new Event("input", { bubbles: true }));
+      planSelect.selectedIndex = Array.from(planSelect.options).indexOf(option);
+      option.selected = true;
+      planSelect.value = option.value;
       planSelect.dispatchEvent(new Event("change", { bubbles: true }));
-      document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+
+      const orderSection = document.getElementById("order");
+      if (orderSection) orderSection.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    document.querySelectorAll(".choose-plan").forEach(link => {
+      link.addEventListener("click", event => {
+        event.preventDefault();
+        selectPlanFromCard(link);
+      });
     });
 
     const form = document.getElementById("orderForm");
