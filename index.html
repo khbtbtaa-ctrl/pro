@@ -48,7 +48,7 @@ li::before{content:"✓ ";color:var(--blue);font-weight:800}
 form{display:grid;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
 label{font-weight:500;font-size:12px}
 input,select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin-top:4px}
-.btn{font:800 14px Alexandria,Tahoma,sans-serif;background:#12803f;color:#fff;border:0;border-radius:10px;padding:13px;cursor:pointer}
+.btn{font:800 14px Alexandria,Tahoma,sans-serif;background:#12803f;color:#fff;border:0;border-radius:10px;padding:13px;cursor:pointer}.coupon{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.coupon .btn{padding:10px 14px;background:var(--blue);font-size:12px}.coupon-status{font-size:12px;min-height:22px}.total{background:#f1f3fa;border-radius:9px;padding:10px 12px;font-weight:800}
 details{border-bottom:1px solid var(--line);padding:10px 0}
 summary{cursor:pointer;font-weight:500;font-size:13px}
 details p{color:var(--mut);font-size:12.5px}
@@ -81,7 +81,7 @@ footer{padding:40px 0 24px;text-align:center;font-size:11px;color:var(--mut)}
 <label>الباقة<select id="p"><option>سنة - 65 جنيه</option><option>3 سنين - 105 جنيه</option></select></label>
 <label>إيميل حسابك على Canva<input id="e" type="email" required dir="ltr" placeholder="name@gmail.com"></label>
 <label>رقم الواتساب<input id="m" type="tel" required dir="ltr" pattern="01[0-9]{9}" title="رقم من 11 خانة يبدأ بـ01" placeholder="01xxxxxxxxx"></label>
-<button class="btn">إرسال الطلب على واتساب</button>
+<div class="coupon"><label>كود الخصم<input id="coupon" type="text" dir="ltr" placeholder="اكتب كود الخصم"></label><button class="btn" type="button" id="applyCoupon">تطبيق الكود</button></div><p class="coupon-status" id="couponStatus" aria-live="polite"></p><div class="total" id="total">الإجمالي: 65 جنيه</div><button class="btn">إرسال الطلب على واتساب</button>
 </form>
 
 <h2>أسئلة بتتكرر</h2>
@@ -97,8 +97,14 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector
 const n=+el.dataset.n;let s;
 const step=t=>{s=s||t;const k=Math.min((t-s)/900,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};
 requestAnimationFrame(step)});
+let couponApplied=false;
+const prices=[65,105],discounted=[49,79];
+function updateTotal(){const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(couponApplied?discounted[i]:prices[i])+' جنيه';}
+$('applyCoupon').onclick=()=>{couponApplied=$('coupon').value.trim().toUpperCase()==='VALUE34';$('couponStatus').textContent=couponApplied?'تم تطبيق كود VALUE34 بنجاح.':'الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color=couponApplied?'#12803f':'#c0392b';updateTotal();};
+$('p').onchange=updateTotal;
 $('f').onsubmit=e=>{e.preventDefault();
-const msg=`طلب Canva Pro\nالباقة: ${$('p').value}\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
+const i=$('p').selectedIndex,price=couponApplied?discounted[i]:prices[i],code=couponApplied?'VALUE34':'بدون';
+const msg=`طلب Canva Pro\nالباقة: ${$('p').value}\nكود الخصم: ${code}\nالسعر النهائي: ${price} جنيه\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
 location.href='https://wa.me/201105456815?text='+encodeURIComponent(msg)};
 </script>
 </body>
