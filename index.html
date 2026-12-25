@@ -63,9 +63,11 @@ footer{padding:40px 0 24px;text-align:center;font-size:11px;color:var(--mut)}
 <h1>اشتراك Canva Pro<br>على <span class="sel">إيميلك<i></i><i></i><svg viewBox="0 0 20 22" aria-hidden="true"><path d="M2 2l15 9-7 1-4 7z" fill="#17191f" stroke="#fff" stroke-width="1.5"/></svg></span></h1>
 
 <div class="plans">
-<button class="t" data-p="0"><span>سنة كاملة<br><b data-n="65">65</b> جنيه<s>بدل 120</s></span><span class="go">اطلب السنة</span></button>
-<button class="t" data-p="1"><span>3 سنين<br><b data-n="105">105</b> جنيه<s>بدل 360</s></span><span class="go">اطلب الـ3 سنين</span></button>
+<button class="t" data-p="0"><span>سنة كاملة<br><b data-n="65" data-price>65</b> جنيه<s id="old0">بدل 120</s></span><span class="go">اطلب السنة</span></button>
+<button class="t" data-p="1"><span>3 سنين<br><b data-n="105" data-price>105</b> جنيه<s id="old1">بدل 360</s></span><span class="go">اطلب الـ3 سنين</span></button>
 </div>
+<div class="coupon" style="margin-top:14px"><label>كود الخصم<input id="coupon" type="text" dir="ltr" placeholder="اكتب كود الخصم"></label><button class="btn" type="button" id="applyCoupon">تطبيق الكود</button></div>
+<p class="coupon-status" id="couponStatus" aria-live="polite"></p>
 <p class="note">مفيش دفع على الموقع. بتدفع بعد التفعيل.</p>
 
 <h2>شيل خلفية الصورة بضغطة</h2>
@@ -81,7 +83,7 @@ footer{padding:40px 0 24px;text-align:center;font-size:11px;color:var(--mut)}
 <label>الباقة<select id="p"><option>سنة - 65 جنيه</option><option>3 سنين - 105 جنيه</option></select></label>
 <label>إيميل حسابك على Canva<input id="e" type="email" required dir="ltr" placeholder="name@gmail.com"></label>
 <label>رقم الواتساب<input id="m" type="tel" required dir="ltr" pattern="01[0-9]{9}" title="رقم من 11 خانة يبدأ بـ01" placeholder="01xxxxxxxxx"></label>
-<div class="coupon"><label>كود الخصم<input id="coupon" type="text" dir="ltr" placeholder="اكتب كود الخصم"></label><button class="btn" type="button" id="applyCoupon">تطبيق الكود</button></div><p class="coupon-status" id="couponStatus" aria-live="polite"></p><div class="total" id="total">الإجمالي: 65 جنيه</div><button class="btn">إرسال الطلب على واتساب</button>
+<div class="total" id="total">الإجمالي: 65 جنيه</div><button class="btn">إرسال الطلب على واتساب</button>
 </form>
 
 <h2>أسئلة بتتكرر</h2>
@@ -99,9 +101,16 @@ const step=t=>{s=s||t;const k=Math.min((t-s)/900,1);el.textContent=Math.round(n*
 requestAnimationFrame(step)});
 let couponApplied=false;
 const prices=[65,105],discounted=[49,79];
-function updateTotal(){const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(couponApplied?discounted[i]:prices[i])+' جنيه';}
-$('applyCoupon').onclick=()=>{couponApplied=$('coupon').value.trim().toUpperCase()==='VALUE34';$('couponStatus').textContent=couponApplied?'تم تطبيق كود VALUE34 بنجاح.':'الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color=couponApplied?'#12803f':'#c0392b';updateTotal();};
-$('p').onchange=updateTotal;
+function updatePrices(){
+document.querySelectorAll('[data-price]').forEach((el,i)=>{el.textContent=couponApplied?discounted[i]:prices[i];$('old'+i).textContent=couponApplied?prices[i]+' جنيه':'بدل '+(i===0?120:360);});
+const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(couponApplied?discounted[i]:prices[i])+' جنيه';
+}
+$('applyCoupon').onclick=()=>{
+couponApplied=$('coupon').value.trim().toUpperCase()==='VALUE34';
+$('couponStatus').textContent=couponApplied?'تم تطبيق كود VALUE34 — الأسعار اتحدثت بالخصم.':'الكود غير صحيح، راجع الكود وحاول تاني.';
+$('couponStatus').style.color=couponApplied?'#12803f':'#c0392b';updatePrices();
+};
+$('p').onchange=updatePrices;
 $('f').onsubmit=e=>{e.preventDefault();
 const i=$('p').selectedIndex,price=couponApplied?discounted[i]:prices[i],code=couponApplied?'VALUE34':'بدون';
 const msg=`طلب Canva Pro\nالباقة: ${$('p').value}\nكود الخصم: ${code}\nالسعر النهائي: ${price} جنيه\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
