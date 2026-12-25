@@ -110,27 +110,27 @@ function updateTimer(){
 const remaining=Math.max(0,expiry-Date.now());
 if(remaining<=0){
 if(expiry){localStorage.removeItem(expiryKey);expiry=0;}
-couponApplied=false;updatePrices();
+localStorage.removeItem('value34_active');couponApplied=false;updatePrices();
 $('couponTimer').textContent='انتهت مدة كود الخصم، والأسعار رجعت لسعرها الأصلي.';
 return;
 }
 const h=Math.floor(remaining/3600000),m=Math.floor((remaining%3600000)/60000),s=Math.floor((remaining%60000)/1000);
 $('couponTimer').textContent='الوقت المتبقي للخصم: '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
-couponApplied=couponValid();
+couponApplied=couponValid()&&localStorage.getItem('value34_active')==='1';
 $('applyCoupon').onclick=()=>{
 const entered=$('coupon').value.trim().toUpperCase();
 if(entered!=='VALUE34'){$('couponStatus').textContent='الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color='#c0392b';return}
 if(alreadyUsed()){$('couponStatus').textContent='تم استخدام كود الخصم بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';return}
 if(!couponValid()){expiry=Date.now()+6*60*60*1000;localStorage.setItem(expiryKey,String(expiry));}
-couponApplied=true;
+couponApplied=true;localStorage.setItem('value34_active','1');
 $('couponStatus').textContent='تم تطبيق كود VALUE34 — الخصم صالح لمدة 6 ساعات.';
 $('couponStatus').style.color='#12803f';updatePrices();updateTimer();
 };
 $('p').onchange=updatePrices;
 $('f').onsubmit=e=>{e.preventDefault();
 if(couponApplied&&(!couponValid()||alreadyUsed())){couponApplied=false;updatePrices();updateTimer();$('couponStatus').textContent='انتهت مدة الكود أو تم استخدامه بالفعل.';$('couponStatus').style.color='#c0392b';return}
-if(couponApplied)localStorage.setItem(usedKey(),'1');
+if(couponApplied){localStorage.setItem(usedKey(),'1');localStorage.removeItem('value34_active');}
 const i=$('p').selectedIndex,price=couponApplied?discounted[i]:prices[i],code=couponApplied?'VALUE34':'بدون';
 const plan=couponApplied?(i===0?'سنة - 49 جنيه':'3 سنين - 79 جنيه'):$('p').value;
 const msg=`طلب Canva Pro\nالباقة: ${plan}\nكود الخصم: ${code}\nالسعر النهائي: ${price} جنيه\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
