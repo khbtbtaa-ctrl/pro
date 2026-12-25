@@ -99,8 +99,8 @@ let couponApplied=false;
 const prices=[65,105],discounted=[49,79];
 const expiry=Date.parse('2026-12-25T20:30:47.055Z');
 function couponValid(){return Date.now()<expiry}
-function usedKey(){return 'value34_used_'+$('e').value.trim().toLowerCase()}
-function alreadyUsed(){const email=$('e').value.trim().toLowerCase();return !!email&&localStorage.getItem('value34_used_'+email)==='1'}
+function usedKey(){return 'value34_used'}
+function alreadyUsed(){return localStorage.getItem(usedKey())==='1'}
 function updatePrices(){
 document.querySelectorAll('[data-price]').forEach((el,i)=>{el.textContent=couponApplied?discounted[i]:prices[i];$('old'+i).textContent=couponApplied?prices[i]+' جنيه':'بدل '+(i===0?120:360);});
 const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(couponApplied?discounted[i]:prices[i])+' جنيه';
@@ -120,8 +120,7 @@ $('couponTimer').textContent='الوقت المتبقي لاستخدام كود 
 }
 $('applyCoupon').onclick=()=>{
 if(!couponValid()){updateTimer();return}
-if($('coupon').value.trim().toUpperCase()==='VALUE34'&&!$('e').value.trim()){couponApplied=false;$('couponStatus').textContent='اكتب إيميل Canva الأول عشان نتحقق من استخدام الكود.';$('couponStatus').style.color='#c0392b';updatePrices();return}
-if($('coupon').value.trim().toUpperCase()==='VALUE34'&&alreadyUsed()){couponApplied=false;$('couponStatus').textContent='الإيميل ده استخدم كود الخصم قبل كده.';$('couponStatus').style.color='#c0392b';updatePrices();return}
+if($('coupon').value.trim().toUpperCase()==='VALUE34'&&alreadyUsed()){couponApplied=false;$('couponStatus').textContent='تم استخدام كود الخصم بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';updatePrices();return}
 couponApplied=$('coupon').value.trim().toUpperCase()==='VALUE34';
 $('couponStatus').textContent=couponApplied?'تم تطبيق كود VALUE34 — الأسعار اتحدثت بالخصم.':'الكود غير صحيح، راجع الكود وحاول تاني.';
 $('couponStatus').style.color=couponApplied?'#12803f':'#c0392b';updatePrices();
