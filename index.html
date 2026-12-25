@@ -117,7 +117,7 @@ return;
 const h=Math.floor(remaining/3600000),m=Math.floor((remaining%3600000)/60000),s=Math.floor((remaining%60000)/1000);
 $('couponTimer').textContent='الوقت المتبقي للخصم: '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
-couponApplied=couponValid()&&localStorage.getItem('value34_active')==='1';
+couponApplied=couponValid();
 $('applyCoupon').onclick=()=>{
 const entered=$('coupon').value.trim().toUpperCase();
 if(entered!=='VALUE34'){$('couponStatus').textContent='الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color='#c0392b';return}
