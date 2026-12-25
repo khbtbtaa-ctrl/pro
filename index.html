@@ -459,45 +459,37 @@ footer{background:var(--ink);color:#b8b9ae;padding:26px 0;font-size:11px;text-al
     }
 
 
-    // عند الضغط على زر الباقة، حدّد خيار النموذج مباشرةً قبل الانتقال إليه.
+    // اختيار الباقة حسب مدتها، مع مراعاة السعر بعد كود الخصم.
     window.selectPlanFromCard = function(link) {
       const select = document.getElementById("plan");
       if (!select || !link) return false;
 
-      const planText = link.getAttribute("data-plan") || link.getAttribute("data-original-plan") || "";
-      if (!planText) return false;
+      const original = link.getAttribute("data-original-plan") || "";
+      const isAnnual = original.startsWith("سنة");
+      const prefix = isAnnual ? "سنة واحدة" : "ثلاث سنوات";
+      const option = Array.from(select.options).find(item => item.textContent.trim().startsWith(prefix));
+      if (!option) return false;
 
-      let option = Array.from(select.options).find(item => item.value === planText);
-      if (!option) {
-        option = document.createElement("option");
-        option.value = planText;
-        option.textContent = planText;
-        select.appendChild(option);
-      }
-
-      select.value = planText;
-      for (const item of select.options) item.removeAttribute("selected");
-      option.setAttribute("selected", "selected");
+      select.selectedIndex = Array.from(select.options).indexOf(option);
       option.selected = true;
-      select.dispatchEvent(new Event("input", { bubbles: true }));
+      select.value = option.value;
       select.dispatchEvent(new Event("change", { bubbles: true }));
 
-      // تأكيد الاختيار مرة أخرى بعد اكتمال تحديث واجهة المتصفح.
-      requestAnimationFrame(() => {
-        select.value = planText;
-        option.selected = true;
-      });
-
       document.getElementById("order").scrollIntoView({ behavior: "smooth", block: "start" });
+      window.setTimeout(() => {
+        select.selectedIndex = Array.from(select.options).indexOf(option);
+        select.value = option.value;
+        option.selected = true;
+      }, 450);
       return false;
     };
 
     document.querySelectorAll(".choose-plan").forEach(link => {
-      link.onclick = function(event) {
+      link.addEventListener("click", function(event) {
         event.preventDefault();
         event.stopPropagation();
-        return window.selectPlanFromCard(this);
-      };
+        window.selectPlanFromCard(this);
+      });
     });
 
     const form = document.getElementById("orderForm");
