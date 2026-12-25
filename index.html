@@ -100,7 +100,7 @@ const prices=[65,105],discounted=[49,79],expiryKey='value34_expiry';
 function readExpiry(){
   let saved=0;
   try{saved=Number(localStorage.getItem(expiryKey)||0)}catch(e){}
-  const match=document.cookie.match(/(?:^|; )value34_expiry_cookie=(\\d+)/);
+  const match=document.cookie.match(/(?:^|; )value34_expiry_cookie=(\d+)/);
   const cookieExpiry=match?Number(match[1]):0;
   return Math.max(saved,cookieExpiry);
 }
