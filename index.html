@@ -97,8 +97,25 @@ const step=t=>{s=s||t;const k=Math.min((t-s)/900,1);el.textContent=Math.round(n*
 requestAnimationFrame(step)});
 let couponApplied=false;
 const prices=[65,105],discounted=[49,79],expiryKey='value34_expiry';
-let expiry=Number(localStorage.getItem(expiryKey)||0);
-function couponValid(){return expiry>Date.now()}
+function readExpiry(){
+  let saved=0;
+  try{saved=Number(localStorage.getItem(expiryKey)||0)}catch(e){}
+  const match=document.cookie.match(/(?:^|; )value34_expiry_cookie=(\\d+)/);
+  const cookieExpiry=match?Number(match[1]):0;
+  return Math.max(saved,cookieExpiry);
+}
+function saveExpiry(value){
+  expiry=value;
+  try{localStorage.setItem(expiryKey,String(value));}catch(e){}
+  document.cookie='value34_expiry_cookie='+value+'; Max-Age=21600; Path=/; SameSite=Lax';
+}
+function clearExpiry(){
+  expiry=0;
+  try{localStorage.removeItem(expiryKey);localStorage.removeItem('value34_active');}catch(e){}
+  document.cookie='value34_expiry_cookie=; Max-Age=0; Path=/; SameSite=Lax';
+}
+let expiry=readExpiry();
+function couponValid(){expiry=readExpiry();return expiry>Date.now()}
 function usedKey(){return 'value34_used'}
 function alreadyUsed(){return localStorage.getItem(usedKey())==='1'}
 function updatePrices(){
@@ -109,8 +126,8 @@ const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(coupon
 function updateTimer(){
 const remaining=Math.max(0,expiry-Date.now());
 if(remaining<=0){
-if(expiry){localStorage.removeItem(expiryKey);expiry=0;}
-localStorage.removeItem('value34_active');couponApplied=false;updatePrices();
+if(expiry){clearExpiry();}
+couponApplied=false;updatePrices();
 $('couponTimer').textContent='انتهت مدة كود الخصم، والأسعار رجعت لسعرها الأصلي.';
 return;
 }
@@ -122,8 +139,8 @@ $('applyCoupon').onclick=()=>{
 const entered=$('coupon').value.trim().toUpperCase();
 if(entered!=='VALUE34'){$('couponStatus').textContent='الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color='#c0392b';return}
 if(alreadyUsed()){$('couponStatus').textContent='تم استخدام كود الخصم بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';return}
-if(!couponValid()){expiry=Date.now()+6*60*60*1000;localStorage.setItem(expiryKey,String(expiry));}
-couponApplied=true;localStorage.setItem('value34_active','1');
+if(!couponValid()){saveExpiry(Date.now()+6*60*60*1000);}
+couponApplied=true;try{localStorage.setItem('value34_active','1');}catch(e){}
 $('couponStatus').textContent='تم تطبيق كود VALUE34 — الخصم صالح لمدة 6 ساعات.';
 $('couponStatus').style.color='#12803f';updatePrices();updateTimer();
 };
