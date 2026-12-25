@@ -91,9 +91,9 @@ footer{padding:40px 0 24px;text-align:center;font-size:11px;color:var(--mut)}
 <script>
 const $=id=>document.getElementById(id);
 document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{$('p').selectedIndex=b.dataset.p;updatePrices();$('order').scrollIntoView()});
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-n]').forEach(el=>{
-const n=+el.dataset.n;let s;
-const step=t=>{s=s||t;const k=Math.min((t-s)/900,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-n]').forEach((el,i)=>{
+const n=+el.dataset.n;let started;
+const step=t=>{started=started||t;const k=Math.min((t-started)/900,1);const target=couponApplied?discounted[i]:n;el.textContent=Math.round(target*(1-(1-k)**3));if(k<1)requestAnimationFrame(step);else updatePrices()};
 requestAnimationFrame(step)});
 let couponApplied=false;
 const prices=[65,105],discounted=[49,79],expiryKey='value34_expiry';
