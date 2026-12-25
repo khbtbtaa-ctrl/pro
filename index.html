@@ -90,49 +90,52 @@ footer{padding:40px 0 24px;text-align:center;font-size:11px;color:var(--mut)}
 </main>
 <script>
 const $=id=>document.getElementById(id);
-document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{$('p').selectedIndex=b.dataset.p;$('order').scrollIntoView()});
+document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{$('p').selectedIndex=b.dataset.p;updatePrices();$('order').scrollIntoView()});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-n]').forEach(el=>{
 const n=+el.dataset.n;let s;
 const step=t=>{s=s||t;const k=Math.min((t-s)/900,1);el.textContent=Math.round(n*(1-(1-k)**3));if(k<1)requestAnimationFrame(step)};
 requestAnimationFrame(step)});
 let couponApplied=false;
-const prices=[65,105],discounted=[49,79];
-const expiry=Date.parse('2026-12-25T20:30:47.055Z');
-function couponValid(){return Date.now()<expiry}
+const prices=[65,105],discounted=[49,79],expiryKey='value34_expiry';
+let expiry=Number(localStorage.getItem(expiryKey)||0);
+function couponValid(){return expiry>Date.now()}
 function usedKey(){return 'value34_used'}
 function alreadyUsed(){return localStorage.getItem(usedKey())==='1'}
 function updatePrices(){
 document.querySelectorAll('[data-price]').forEach((el,i)=>{el.textContent=couponApplied?discounted[i]:prices[i];$('old'+i).textContent=couponApplied?prices[i]+' جنيه':'بدل '+(i===0?120:360);});
+[...$('p').options].forEach((opt,i)=>{opt.textContent=(i===0?'سنة - ':'3 سنين - ')+(couponApplied?discounted[i]:prices[i])+' جنيه';});
 const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(couponApplied?discounted[i]:prices[i])+' جنيه';
 }
 function updateTimer(){
 const remaining=Math.max(0,expiry-Date.now());
 if(remaining<=0){
+if(expiry){localStorage.removeItem(expiryKey);expiry=0;}
 couponApplied=false;updatePrices();
-$('couponTimer').textContent='انتهت مدة كود الخصم.';
-$('applyCoupon').disabled=true;$('applyCoupon').style.opacity='.5';
-$('couponStatus').textContent='الكود انتهت صلاحيته.';
-$('couponStatus').style.color='#c0392b';
+$('couponTimer').textContent='انتهت مدة كود الخصم، والأسعار رجعت لسعرها الأصلي.';
 return;
 }
 const h=Math.floor(remaining/3600000),m=Math.floor((remaining%3600000)/60000),s=Math.floor((remaining%60000)/1000);
-$('couponTimer').textContent='الوقت المتبقي لاستخدام كود الخصم: '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+$('couponTimer').textContent='الوقت المتبقي للخصم: '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
+couponApplied=couponValid();
 $('applyCoupon').onclick=()=>{
-if(!couponValid()){updateTimer();return}
-if($('coupon').value.trim().toUpperCase()==='VALUE34'&&alreadyUsed()){couponApplied=false;$('couponStatus').textContent='تم استخدام كود الخصم بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';updatePrices();return}
-couponApplied=$('coupon').value.trim().toUpperCase()==='VALUE34';
-$('couponStatus').textContent=couponApplied?'تم تطبيق كود VALUE34 — الأسعار اتحدثت بالخصم.':'الكود غير صحيح، راجع الكود وحاول تاني.';
-$('couponStatus').style.color=couponApplied?'#12803f':'#c0392b';updatePrices();
+const entered=$('coupon').value.trim().toUpperCase();
+if(entered!=='VALUE34'){$('couponStatus').textContent='الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color='#c0392b';return}
+if(alreadyUsed()){$('couponStatus').textContent='تم استخدام كود الخصم بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';return}
+if(!couponValid()){expiry=Date.now()+6*60*60*1000;localStorage.setItem(expiryKey,String(expiry));}
+couponApplied=true;
+$('couponStatus').textContent='تم تطبيق كود VALUE34 — الخصم صالح لمدة 6 ساعات.';
+$('couponStatus').style.color='#12803f';updatePrices();updateTimer();
 };
 $('p').onchange=updatePrices;
 $('f').onsubmit=e=>{e.preventDefault();
-if(couponApplied&&(!couponValid()||alreadyUsed())){couponApplied=false;updatePrices();updateTimer();$('couponStatus').textContent='الكود انتهت صلاحيته أو تم استخدامه بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';return}
+if(couponApplied&&(!couponValid()||alreadyUsed())){couponApplied=false;updatePrices();updateTimer();$('couponStatus').textContent='انتهت مدة الكود أو تم استخدامه بالفعل.';$('couponStatus').style.color='#c0392b';return}
 if(couponApplied)localStorage.setItem(usedKey(),'1');
 const i=$('p').selectedIndex,price=couponApplied?discounted[i]:prices[i],code=couponApplied?'VALUE34':'بدون';
-const msg=`طلب Canva Pro\nالباقة: ${$('p').value}\nكود الخصم: ${code}\nالسعر النهائي: ${price} جنيه\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
+const plan=couponApplied?(i===0?'سنة - 49 جنيه':'3 سنين - 79 جنيه'):$('p').value;
+const msg=`طلب Canva Pro\nالباقة: ${plan}\nكود الخصم: ${code}\nالسعر النهائي: ${price} جنيه\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
 location.href='https://wa.me/201105456815?text='+encodeURIComponent(msg)};
-updateTimer();setInterval(updateTimer,1000);
+updatePrices();updateTimer();setInterval(updateTimer,1000);
 </script>
 </body>
 </html>
