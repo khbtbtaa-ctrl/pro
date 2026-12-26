@@ -93,7 +93,7 @@ const $=id=>document.getElementById(id);
 document.querySelectorAll('.t').forEach(b=>b.onclick=()=>{$('p').selectedIndex=b.dataset.p;updatePrices();$('order').scrollIntoView()});
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelectorAll('[data-n]').forEach((el,i)=>{
 const n=+el.dataset.n;let started;
-const step=t=>{started=started||t;const k=Math.min((t-started)/900,1);const target=couponApplied?discounted[i]:n;el.textContent=Math.round(target*(1-(1-k)**3));if(k<1)requestAnimationFrame(step);else updatePrices()};
+const step=t=>{started=started||t;const k=Math.min((t-started)/900,1);const target=couponApplied?currentDiscounted()[i]:n;el.textContent=Math.round(target*(1-(1-k)**3));if(k<1)requestAnimationFrame(step);else updatePrices()};
 requestAnimationFrame(step)});
 let couponApplied=false,activeCode=null;
 const prices=[65,105];
@@ -108,7 +108,7 @@ function readExpiry(code){
   return Math.max(saved,match?Number(match[1]):0);
 }
 function saveExpiry(code,value){
-  const c=coupons[code];c.expiryKey&& (expiry=value);
+  const c=coupons[code];if(!c)return;
   try{localStorage.setItem(c.expiryKey,String(value));}catch(e){}
   document.cookie=c.cookieKey+'='+value+'; Max-Age=21600; Path=/; SameSite=Lax';
 }
