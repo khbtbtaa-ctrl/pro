@@ -95,63 +95,85 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)document.querySelector
 const n=+el.dataset.n;let started;
 const step=t=>{started=started||t;const k=Math.min((t-started)/900,1);const target=couponApplied?discounted[i]:n;el.textContent=Math.round(target*(1-(1-k)**3));if(k<1)requestAnimationFrame(step);else updatePrices()};
 requestAnimationFrame(step)});
-let couponApplied=false;
-const prices=[65,105],discounted=[49,79],expiryKey='value34_expiry';
-function readExpiry(){
-  let saved=0;
-  try{saved=Number(localStorage.getItem(expiryKey)||0)}catch(e){}
-  const match=document.cookie.match(/(?:^|; )value34_expiry_cookie=(\d+)/);
-  const cookieExpiry=match?Number(match[1]):0;
-  return Math.max(saved,cookieExpiry);
+let couponApplied=false,activeCode=null;
+const prices=[65,105];
+const coupons={
+  VALUE34:{discounted:[49,79],expiryKey:'value34_expiry',cookieKey:'value34_expiry_cookie',usedKey:'value34_used'},
+  CANVA65:{discounted:[35,65],expiryKey:'canva65_expiry',cookieKey:'canva65_expiry_cookie',usedKey:'canva65_used'}
+};
+function readExpiry(code){
+  const c=coupons[code];if(!c)return 0;
+  let saved=0;try{saved=Number(localStorage.getItem(c.expiryKey)||0)}catch(e){}
+  const match=document.cookie.match(new RegExp('(?:^|; )'+c.cookieKey+'=(\\d+)'));
+  return Math.max(saved,match?Number(match[1]):0);
 }
-function saveExpiry(value){
-  expiry=value;
-  try{localStorage.setItem(expiryKey,String(value));}catch(e){}
-  document.cookie='value34_expiry_cookie='+value+'; Max-Age=21600; Path=/; SameSite=Lax';
+function saveExpiry(code,value){
+  const c=coupons[code];c.expiryKey&& (expiry=value);
+  try{localStorage.setItem(c.expiryKey,String(value));}catch(e){}
+  document.cookie=c.cookieKey+'='+value+'; Max-Age=21600; Path=/; SameSite=Lax';
 }
-function clearExpiry(){
-  expiry=0;
-  try{localStorage.removeItem(expiryKey);localStorage.removeItem('value34_active');}catch(e){}
-  document.cookie='value34_expiry_cookie=; Max-Age=0; Path=/; SameSite=Lax';
+function clearExpiry(code){
+  const c=coupons[code];if(!c)return;
+  try{localStorage.removeItem(c.expiryKey);}catch(e){}
+  document.cookie=c.cookieKey+'=; Max-Age=0; Path=/; SameSite=Lax';
+  if(activeCode===code){activeCode=null;couponApplied=false;try{localStorage.removeItem('value34_active');}catch(e){}document.cookie='active_coupon=; Max-Age=0; Path=/; SameSite=Lax';}
 }
-let expiry=readExpiry();
-function couponValid(){expiry=readExpiry();return expiry>Date.now()}
-function usedKey(){return 'value34_used'}
-function alreadyUsed(){return localStorage.getItem(usedKey())==='1'}
+function alreadyUsed(code){try{return localStorage.getItem(coupons[code].usedKey)==='1'}catch(e){return false}}
+function saveActiveCode(code){
+  activeCode=code;
+  try{localStorage.setItem('value34_active',code)}catch(e){}
+  document.cookie='active_coupon='+code+'; Max-Age=21600; Path=/; SameSite=Lax';
+}
+function restoreActiveCode(){
+  let saved='';try{saved=localStorage.getItem('value34_active')||''}catch(e){}
+  const match=document.cookie.match(/(?:^|; )active_coupon=(VALUE34|CANVA65)/);
+  if(saved==='1')saved='VALUE34';
+  const code=coupons[saved]?saved:(match?match[1]:null);
+  if(code&&readExpiry(code)>Date.now()&&!alreadyUsed(code))return code;
+  // Keep existing VALUE34 sessions working after this update.
+  if(!code&&readExpiry('VALUE34')>Date.now()&&!alreadyUsed('VALUE34'))return 'VALUE34';
+  return null;
+}
+let expiry=0;
+function couponValid(){return !!(activeCode&&readExpiry(activeCode)>Date.now())}
+function currentDiscounted(){return activeCode?coupons[activeCode].discounted:prices}
 function updatePrices(){
-document.querySelectorAll('[data-price]').forEach((el,i)=>{el.textContent=couponApplied?discounted[i]:prices[i];$('old'+i).textContent=couponApplied?prices[i]+' جنيه':'بدل '+(i===0?120:360);});
-[...$('p').options].forEach((opt,i)=>{opt.textContent=(i===0?'سنة - ':'3 سنين - ')+(couponApplied?discounted[i]:prices[i])+' جنيه';});
-const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(couponApplied?discounted[i]:prices[i])+' جنيه';
+ const discounted=currentDiscounted();
+ document.querySelectorAll('[data-price]').forEach((el,i)=>{el.textContent=couponApplied?discounted[i]:prices[i];$('old'+i).textContent=couponApplied?prices[i]+' جنيه':'بدل '+(i===0?120:360);});
+ [...$('p').options].forEach((opt,i)=>{opt.textContent=(i===0?'سنة - ':'3 سنين - ')+(couponApplied?discounted[i]:prices[i])+' جنيه';});
+ const i=$('p').selectedIndex;$('total').textContent='الإجمالي: '+(couponApplied?discounted[i]:prices[i])+' جنيه';
 }
 function updateTimer(){
-const remaining=Math.max(0,expiry-Date.now());
-if(remaining<=0){
-if(expiry){clearExpiry();}
-couponApplied=false;updatePrices();
-$('couponTimer').textContent='انتهت مدة كود الخصم، والأسعار رجعت لسعرها الأصلي.';
-return;
+ if(!couponApplied||!activeCode){$('couponTimer').textContent='';return}
+ expiry=readExpiry(activeCode);
+ const remaining=Math.max(0,expiry-Date.now());
+ if(remaining<=0){
+  const expiredCode=activeCode;clearExpiry(expiredCode);couponApplied=false;updatePrices();
+  $('couponTimer').textContent='انتهت مدة كود الخصم، والأسعار رجعت لسعرها الأصلي.';
+  return;
+ }
+ const h=Math.floor(remaining/3600000),m=Math.floor((remaining%3600000)/60000),s=Math.floor((remaining%60000)/1000);
+ $('couponTimer').textContent='الوقت المتبقي للخصم: '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
 }
-const h=Math.floor(remaining/3600000),m=Math.floor((remaining%3600000)/60000),s=Math.floor((remaining%60000)/1000);
-$('couponTimer').textContent='الوقت المتبقي للخصم: '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-couponApplied=couponValid();
+activeCode=restoreActiveCode();couponApplied=!!activeCode;
 $('applyCoupon').onclick=()=>{
-const entered=$('coupon').value.trim().toUpperCase();
-if(entered!=='VALUE34'){$('couponStatus').textContent='الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color='#c0392b';return}
-if(alreadyUsed()){$('couponStatus').textContent='تم استخدام كود الخصم بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';return}
-if(!couponValid()){saveExpiry(Date.now()+6*60*60*1000);}
-couponApplied=true;try{localStorage.setItem('value34_active','1');}catch(e){}
-$('couponStatus').textContent='تم تطبيق كود VALUE34 — الخصم صالح لمدة 6 ساعات.';
-$('couponStatus').style.color='#12803f';updatePrices();updateTimer();
+ const entered=$('coupon').value.trim().toUpperCase();
+ if(!coupons[entered]){$('couponStatus').textContent='الكود غير صحيح، راجع الكود وحاول تاني.';$('couponStatus').style.color='#c0392b';return}
+ if(alreadyUsed(entered)){$('couponStatus').textContent='تم استخدام كود الخصم بالفعل على هذا المتصفح.';$('couponStatus').style.color='#c0392b';return}
+ if(readExpiry(entered)<=Date.now())saveExpiry(entered,Date.now()+6*60*60*1000);
+ saveActiveCode(entered);couponApplied=true;
+ $('couponStatus').textContent='تم تطبيق كود '+entered+' — الخصم صالح لمدة 6 ساعات.';
+ $('couponStatus').style.color='#12803f';updatePrices();updateTimer();
 };
 $('p').onchange=updatePrices;
 $('f').onsubmit=e=>{e.preventDefault();
-if(couponApplied&&(!couponValid()||alreadyUsed())){couponApplied=false;updatePrices();updateTimer();$('couponStatus').textContent='انتهت مدة الكود أو تم استخدامه بالفعل.';$('couponStatus').style.color='#c0392b';return}
-if(couponApplied){localStorage.setItem(usedKey(),'1');localStorage.removeItem('value34_active');}
-const i=$('p').selectedIndex,price=couponApplied?discounted[i]:prices[i],code=couponApplied?'VALUE34':'بدون';
-const plan=couponApplied?(i===0?'سنة - 49 جنيه':'3 سنين - 79 جنيه'):$('p').value;
-const msg=`طلب Canva Pro\nالباقة: ${plan}\nكود الخصم: ${code}\nالسعر النهائي: ${price} جنيه\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
-location.href='https://wa.me/201105456815?text='+encodeURIComponent(msg)};
+ if(couponApplied&&(!couponValid()||alreadyUsed(activeCode))){couponApplied=false;activeCode=null;updatePrices();updateTimer();$('couponStatus').textContent='انتهت مدة الكود أو تم استخدامه بالفعل.';$('couponStatus').style.color='#c0392b';return}
+ const code=couponApplied?activeCode:'بدون';
+ if(couponApplied){try{localStorage.setItem(coupons[activeCode].usedKey,'1');localStorage.removeItem('value34_active')}catch(e){}document.cookie='active_coupon=; Max-Age=0; Path=/; SameSite=Lax';}
+ const i=$('p').selectedIndex,price=couponApplied?coupons[activeCode].discounted[i]:prices[i];
+ const plan=couponApplied?(i===0?'سنة - '+price+' جنيه': '3 سنين - '+price+' جنيه'):$('p').value;
+ const msg=`طلب Canva Pro\nالباقة: ${plan}\nكود الخصم: ${code}\nالسعر النهائي: ${price} جنيه\nالإيميل: ${$('e').value}\nواتساب: ${$('m').value}`;
+ location.href='https://wa.me/201105456815?text='+encodeURIComponent(msg)};
 updatePrices();updateTimer();setInterval(updateTimer,1000);
 </script>
 </body>
